@@ -110,6 +110,22 @@
     (3) 但 draft head_dim=80 non-pow2 -> triton tl.arange 要求 pow2 -> fp4 store/read kernel 崩。
         修复: head_dim 维度 pad 到 next_pow2 (NB_POW2 / D_POW2) + mask (head_dim=128 时 no-op 无 regression)。
         head_dim 80/128 store+read roundtrip vs torch ref rel~2.5e-3; 1.7B eagle3 accept 1.51 无 regression
+  - paged_attn.py rewrite (2026-08-12, 4090; Claude 代写, user 指定 naming/comment convention):
+    231 -> 199 行, fp8-KV 全删 (fmt 只剩 ""/"fp4", kv_quant_target="fp8" 现在 assert 挂), 删死代码
+    (_quant_fp4_kv/_paged_grid), bf16 分支保留只作 test reference。read kernel LUT gather -> 复用
+    nvfp4_gemm._e2m1_decode (arithmetic), bit-identical
+    - 新 tests/test_paged_attn.py (纯 python, 无 pytest): fp4 store vs torch ref **bit-exact**
+      (== fake_quant_kv, head_dim 128/80) / bf16 read vs SDPA 7e-8 / fp4 read vs dequant-SDPA 1.4e-7 /
+      slot=-1 skip / decode+varlen+GQA+非连续 block id。全 PASS
+    - 测出 2 个真 bug: (a) 我合并地址算式时用了 global tok 而非 token-in-block (跨 block 读错);
+      (b) _fp4_pack 的 x/scale 用 triton `/` (~1 ulp 松) 会把正好落在 grid midpoint 的值推过界 ->
+      改 libdevice.div_rn 后 codes 与 torch bucketize 完全一致 (÷6.0 保持 `/`, 常数除法两边都折成乘倒数)
+    - perf (bench_paged_attn.py, 4090 warm + interleaved): 新 vs 旧 kernel 1.13-1.34x, bit-identical;
+      其中 arithmetic vs LUT 1.10x (bs1-8) / 1.26x (bs32) / 1.31x (prefill)
+    - 坑 (已写进注释): kernel spill 很重 (regs=168/spills=2544), 把 nibble select 内联进
+      _e2m1_decode(tl.where(...)) 会让 triton 只分配 40 regs -> spill 3066 -> **慢 2.2x**。
+      改 loop body 后必须重跑 bench
+    - 下一个 lever: 仍然 spill-bound, BW_touch 13-20 GB/s (4090 peak ~1008), 即 tile [BLOCK=256, D] 太大
 
 ## priority scheduling design (user-decided)
 - scenario: 交互式 fast vs 批处理 normal, 用户可选 fast/normal mode (tiered)
