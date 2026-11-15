@@ -1,0 +1,33 @@
+---------------------------------------
+Begin Slurm Prolog: Oct-30-2026 00:48:50
+Job ID:    6669239
+User ID:   yfeng435
+Account:   coc
+Job name:  bash
+Partition: ice-gpu
+QOS:       
+---------------------------------------
+{
+  "gpu": "NVIDIA L40S",
+  "cap": "sm_89",
+  "K": 5120,
+  "N": 10240,
+  "split_k": 8,
+  "gemv_max_m": 64
+}
+
+=== correctness ===
+  M=    1  triton_splitk=1.758e-04  triton_nosplitk=1.759e-04
+  M=   64  triton_splitk=1.763e-04  triton_nosplitk=1.762e-04
+  M= 2048  triton_splitk=1.761e-04  triton_nosplitk=1.761e-04
+
+=== timing (median ms) ===
+     M  CTAs(no-sk)  CTAs(sk)    splitk   nosplit  speedup
+     1          160      1280    0.0901    0.1198    1.33x
+     8          160      1280    0.0891    0.1199    1.35x
+    32           80      2560    0.1423    0.2099    1.47x
+    64           80      5120    0.2693    0.2099    0.78x
+   512          320       320    0.8914    0.8909    1.00x
+  2048         1280      1280    2.9696    2.9957    1.01x
+
+wrote out_tsk/results.json

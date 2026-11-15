@@ -1,0 +1,21 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1028164 (/usr/bin/python3.12)
+==PROF== Profiling "_abl_gemm_kernel": 0%....50%....100% - 1 pass
+==PROF== Disconnected from process 1028164
+[1028164] python3.12@127.0.0.1
+  _abl_gemm_kernel (16, 80, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    -------------------------------------------- ----------- ------------
+    Metric Name                                  Metric Unit Metric Value
+    -------------------------------------------- ----------- ------------
+    gpu__time_duration.sum                                ms         2.96
+    l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum       Gbyte         3.36
+    l1tex__t_bytes_pipe_lsu_mem_shared_op_ld.sum                  (!) n/a
+    l1tex__t_bytes_pipe_lsu_mem_shared_op_st.sum                  (!) n/a
+    launch__grid_size                                                1280
+    launch__waves_per_multiprocessor                                 9.01
+    sm__cycles_elapsed.avg                             cycle   7438709.93
+    sm__cycles_elapsed.avg.per_second                    Ghz         2.51
+    -------------------------------------------- ----------- ------------
+

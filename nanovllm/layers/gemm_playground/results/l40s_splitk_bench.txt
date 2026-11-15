@@ -1,0 +1,24 @@
+{
+  "gpu": "NVIDIA L40S",
+  "cap": "sm_89",
+  "K": 5120,
+  "N": 10240,
+  "split_k": 8,
+  "gemv_max_m": 64
+}
+
+=== correctness ===
+  M=    1  splitk_cu=1.728e-04  nosplit_cu=1.728e-04
+  M=   64  splitk_cu=1.757e-04  nosplit_cu=1.757e-04
+  M= 2048  splitk_cu=1.760e-04  nosplit_cu=1.760e-04
+
+=== timing (median ms) ===
+     M  CTAs(no-sk)  CTAs(sk)    splitk   nosplit  speedup
+     1          160      1280    0.2314    0.5130    2.22x
+     8          160      1280    0.2324    0.5581    2.40x
+    32           80      2560    0.4352    1.0424    2.40x
+    64           80      5120    0.8284    1.0803    1.30x
+   512          320       320    3.2789    3.3096    1.01x
+  2048         1280      1280   10.7822   10.8856    1.01x
+
+wrote /home/hice1/yfeng435/scratch/naive_bench/out_sk/results.json

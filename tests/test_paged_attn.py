@@ -52,7 +52,7 @@ def rel_err(out, ref):
     return (d.max() / s).item(), (d.mean() / s).item()
 
 
-def make_pool(num_blocks, block_size, KVH, D, fmt):
+def make_pool(num_blocks, block_size, KVH, D, fmt, scale_fp8=False):
     """ModelRunner.allocate_kv_cache's layout: one [2, L, nb, BS, KVH, chd] tensor, k/v = [0]/[1].
     Poisoned, so any read of a never-written slot shows up as NaN (bf16) / code 15 (fp4)."""
     chd, shd = (D // 2, D // 16) if fmt == "fp4" else (D, 0)
@@ -61,16 +61,20 @@ def make_pool(num_blocks, block_size, KVH, D, fmt):
     cache.fill_(0xFF if fmt == "fp4" else float("nan"))
     if not fmt:
         return cache[0, 0], cache[1, 0], None, None
-    scale = torch.full((2, 1, num_blocks, block_size, KVH, shd), float("nan"), device=DEV)
+    sdt = torch.float8_e4m3fn if scale_fp8 else torch.float32
+    scale = torch.full((2, 1, num_blocks, block_size, KVH, shd), float("nan"), device=DEV).to(sdt)
     return cache[0, 0], cache[1, 0], scale[0, 0], scale[1, 0]
 
 
-def ref_quant_fp4(x):
+def ref_quant_fp4(x, scale_fp8=False):
     """torch reference for the fp4 store. x: [n, KVH, D] -> codes uint8 [n, KVH, D],
-    scale fp32 [n, KVH, D//16], dequantized fp32 [n, KVH, D]."""
+    scale [n, KVH, D//16], dequantized fp32 [n, KVH, D]. scale_fp8 rounds the scale to e4m3 BEFORE
+    encoding, exactly as the kernel does (otherwise the reader would use a different scale)."""
     n, KVH, D = x.shape
     xb = x.float().reshape(n, KVH, D // 16, 16)
     scale = (xb.abs().amax(-1, keepdim=True) / 6.0).clamp_min(1e-12)     # E2M1 max = 6
+    if scale_fp8:
+        scale = scale.clamp(2. ** -9, 448.).to(torch.float8_e4m3fn).float()
     xs = xb / scale
     mag = torch.bucketize(xs.abs(), MIDS)                                # #{mid < |xs|}
     codes = (mag + (xs < 0).to(mag.dtype) * 8).reshape(n, KVH, D).to(torch.uint8)
@@ -101,7 +105,7 @@ def ref_attn(q, k_seq, v_seq, q_seq, q_ctx, scale):
     return out
 
 
-def build_case(case, fmt):
+def build_case(case, fmt, scale_fp8=False):
     """Fill a pool through the real store path and return everything the kernel + reference need."""
     _, H, KVH, D, block_size, ctxs, q_lens = case
     B = len(ctxs)
@@ -109,7 +113,7 @@ def build_case(case, fmt):
     num_blocks = B * max_blocks + 3                                     # +3 -> some blocks unused
     perm = torch.randperm(num_blocks)                                   # non-contiguous phys ids
     block_tables = torch.full((B, max_blocks), -1, dtype=torch.int32)   # -1 pad, like the engine
-    k_cache, v_cache, k_scale, v_scale = make_pool(num_blocks, block_size, KVH, D, fmt)
+    k_cache, v_cache, k_scale, v_scale = make_pool(num_blocks, block_size, KVH, D, fmt, scale_fp8)
 
     k_seq, v_seq, k_exact, v_exact, k_in, v_in, slots = [], [], [], [], [], [], []
     for b, ctx in enumerate(ctxs):
@@ -125,8 +129,8 @@ def build_case(case, fmt):
         k_exact.append(kb)
         v_exact.append(vb)
         # what the kernel must read back: the bf16 values, or their exact fp4 dequant
-        k_seq.append(kb if not fmt else ref_quant_fp4(kb)[2])
-        v_seq.append(vb if not fmt else ref_quant_fp4(vb)[2])
+        k_seq.append(kb if not fmt else ref_quant_fp4(kb, scale_fp8)[2])
+        v_seq.append(vb if not fmt else ref_quant_fp4(vb, scale_fp8)[2])
 
     slot_mapping, k_all, v_all = torch.cat(slots), torch.cat(k_in), torch.cat(v_in)
     if fmt:
@@ -145,9 +149,9 @@ def build_case(case, fmt):
                 q_seq=q_seq, q_ctx=q_ctx, Nq=Nq)
 
 
-def test_read(case, fmt):
+def test_read(case, fmt, scale_fp8=False):
     name, H, KVH, D = case[0], case[1], case[2], case[3]
-    c = build_case(case, fmt)
+    c = build_case(case, fmt, scale_fp8)
     scale = D ** -0.5
     for dt, tol in ((torch.float32, TOL_F32), (torch.bfloat16, TOL_BF16)):
         q = torch.randn(c["Nq"], H, D, dtype=dt, device=DEV)
@@ -155,7 +159,8 @@ def test_read(case, fmt):
                        fmt, c["ks"], c["vs"])
         ref = ref_attn(q, c["k_seq"], c["v_seq"], c["q_seq"], c["q_ctx"], scale)
         mx, mn = rel_err(o, ref)
-        print(f"  {name:16s} fmt={fmt or 'bf16':4s} q={str(dt).rsplit('.', 1)[-1]:8s} "
+        tag = (fmt or "bf16") + ("/s8" if scale_fp8 else "")
+        print(f"  {tag:8s} {name:16s} q={str(dt).rsplit('.', 1)[-1]:8s} "
               f"max_rel={mx:.2e} mean_rel={mn:.2e} tol={tol:.0e}")
         assert o.isfinite().all(), f"{name} {fmt}: non-finite out (read a poisoned slot?)"
         assert mx < tol, f"{name} {fmt} {dt}: max rel {mx:.3e} > {tol:.1e}"
@@ -170,10 +175,10 @@ def test_read(case, fmt):
             assert qmn < TOL_FP4_MEAN, f"{name}: fp4 mean error {qmn:.3e} > {TOL_FP4_MEAN:.1e}"
 
 
-def test_store_roundtrip(D, KVH=2, n=37, block_size=16, num_blocks=8):
+def test_store_roundtrip(D, scale_fp8=False, KVH=2, n=37, block_size=16, num_blocks=8):
     k = torch.randn(n, KVH, D, dtype=torch.bfloat16, device=DEV)
     v = torch.randn(n, KVH, D, dtype=torch.bfloat16, device=DEV) * 3.0
-    kc, vc, ks, vs = make_pool(num_blocks, block_size, KVH, D, "fp4")      # poisoned 0xFF / NaN
+    kc, vc, ks, vs = make_pool(num_blocks, block_size, KVH, D, "fp4", scale_fp8)   # poisoned 0xFF / NaN
     slot = torch.randperm(num_blocks * block_size, device=DEV)[:n].to(torch.int32)
     slot[::5] = -1                                                         # rows to skip
     store_kv_quant(k, v, kc, vc, ks, vs, slot, "fp4")
@@ -182,26 +187,27 @@ def test_store_roundtrip(D, KVH=2, n=37, block_size=16, num_blocks=8):
     assert (~keep).sum() > 0
     sl = slot[keep].long()
     for tag, x, cache, sc in (("k", k, kc, ks), ("v", v, vc, vs)):
-        codes_ref, scale_ref, deq_ref = ref_quant_fp4(x[keep])
+        codes_ref, scale_ref, deq_ref = ref_quant_fp4(x[keep], scale_fp8)
         packed_ref = codes_ref[..., 0::2] | (codes_ref[..., 1::2] << 4)
         got_pack = cache.view(-1, KVH, D // 2)[sl]
-        got_scale = sc.view(-1, KVH, D // 16)[sl]
+        got_scale = sc.view(-1, KVH, D // 16)[sl].float()
         n_bad = int((got_pack != packed_ref).sum())
         mx, mn = rel_err(deq_cache_fp4(got_pack, got_scale, D), deq_ref)
-        print(f"  store_fp4 D={D:3d} {tag}: bad_codes={n_bad}/{packed_ref.numel()} "
-              f"max_rel={mx:.2e} mean_rel={mn:.2e}")
+        print(f"  store_fp4 D={D:3d} scale={'e4m3' if scale_fp8 else 'fp32'} {tag}: "
+              f"bad_codes={n_bad}/{packed_ref.numel()} max_rel={mx:.2e} mean_rel={mn:.2e}")
         assert torch.equal(got_scale, scale_ref), f"{tag}: per-16-block amax/6 scale not bit-exact"
         assert n_bad == 0, f"{tag}: E2M1 codes must match bucketize on the grid midpoints exactly"
-        # the reference IS fake_quant_kv's math -> accept rate == the fake-quant measurement
-        assert torch.equal(deq_ref.to(torch.bfloat16), fake_quant_kv(x[keep], "fp4"))
+        if not scale_fp8:
+            # with an fp32 scale the reference IS fake_quant_kv -> accept rate == the fake-quant number
+            assert torch.equal(deq_ref.to(torch.bfloat16), fake_quant_kv(x[keep], "fp4"))
 
     # slot == -1 skipped, and nothing outside the kept slots was written
     untouched = torch.ones(num_blocks * block_size, dtype=torch.bool, device=DEV)
     untouched[sl] = False
     assert (kc.view(-1, KVH, D // 2)[untouched] == 0xFF).all(), "stray write / -1 slot not skipped"
     assert (vc.view(-1, KVH, D // 2)[untouched] == 0xFF).all(), "stray write / -1 slot not skipped"
-    assert ks.view(-1, KVH, D // 16)[untouched].isnan().all()
-    assert vs.view(-1, KVH, D // 16)[untouched].isnan().all()
+    assert ks.view(-1, KVH, D // 16)[untouched].float().isnan().all()
+    assert vs.view(-1, KVH, D // 16)[untouched].float().isnan().all()
 
 
 def main():
@@ -209,13 +215,14 @@ def main():
     torch.manual_seed(0)
     print(f"dev={torch.cuda.get_device_name(0)} cap={torch.cuda.get_device_capability(0)} "
           f"torch={torch.__version__} triton={triton.__version__}")
-    print("[fp4 store roundtrip vs torch ref (== fake_quant_kv)]")
-    for D in (128, 80):
-        test_store_roundtrip(D)
+    print("[fp4 store roundtrip vs torch ref (== fake_quant_kv when the scale is fp32)]")
+    for scale_fp8 in (False, True):
+        for D in (128, 80):
+            test_store_roundtrip(D, scale_fp8)
     print("[paged read vs torch SDPA]")
     for case in CASES:
-        for fmt in ("", "fp4"):
-            test_read(case, fmt)
+        for fmt, scale_fp8 in (("", False), ("fp4", False), ("fp4", True)):
+            test_read(case, fmt, scale_fp8)
     print("ALL PASS")
 
 

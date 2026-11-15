@@ -26,6 +26,9 @@ class Config:
     # KV-cache quantization (fake-quant measurement hook: "" | "fp8" | "fp4")
     kv_quant_target: str = ""      # target (main model) KV
     kv_quant_draft: str = ""       # draft (eagle3) KV; "" = bf16
+    # paged-attn read kernel for quantized KV: "" = paged_attn.py (fresh prefill runs flash_attn on
+    # fake-quant k/v); "triton" = paged_attn_triton.py for every read, fresh prefill included
+    paged_attn_impl: str = ""
 
     # weight quantization (fake-quant measurement: "" | "nvfp4"); target linears only, head stays bf16
     weight_quant: str = ""

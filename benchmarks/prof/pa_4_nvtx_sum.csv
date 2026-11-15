@@ -1,0 +1,2 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+100.0,7522266,1,7522266.0,7522266.0,7522266,7522266,0.0,PushPop,:decode_B8_Nq8_ctx1024

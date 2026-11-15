@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "mode": "arith",
+    "kernel": "ablation_decode.py decode=arith",
+    "gpu": "NVIDIA L40S",
+    "cap": "sm_89",
+    "model": "Qwen3-32B_nvfp4",
+    "max_tokens": 256,
+    "cuda_graphs": true
+  },
+  "rows": [
+    {
+      "pid": "code",
+      "mode": "arith",
+      "gen": 256,
+      "prompt_tokens": 25,
+      "ttft_ms": 1026.668,
+      "itl_mean_ms": 74.985,
+      "itl_p50_ms": 74.865,
+      "itl_p99_ms": 77.598,
+      "decode_tok_s": 13.34,
+      "text_sha": "68c6fc478f45"
+    },
+    {
+      "pid": "qa",
+      "mode": "arith",
+      "gen": 256,
+      "prompt_tokens": 21,
+      "ttft_ms": 174.303,
+      "itl_mean_ms": 74.973,
+      "itl_p50_ms": 74.904,
+      "itl_p99_ms": 77.627,
+      "decode_tok_s": 13.34,
+      "text_sha": "9b81f63a1e12"
+    },
+    {
+      "pid": "math",
+      "mode": "arith",
+      "gen": 256,
+      "prompt_tokens": 34,
+      "ttft_ms": 191.796,
+      "itl_mean_ms": 75.327,
+      "itl_p50_ms": 75.507,
+      "itl_p99_ms": 77.776,
+      "decode_tok_s": 13.28,
+      "text_sha": "326a88d3872f"
+    },
+    {
+      "pid": "story",
+      "mode": "arith",
+      "gen": 256,
+      "prompt_tokens": 25,
+      "ttft_ms": 173.699,
+      "itl_mean_ms": 75.194,
+      "itl_p50_ms": 75.08,
+      "itl_p99_ms": 77.766,
+      "decode_tok_s": 13.3,
+      "text_sha": "2b2b092abdd4"
+    }
+  ]
+}

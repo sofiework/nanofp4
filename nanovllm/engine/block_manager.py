@@ -4,7 +4,7 @@ import numpy as np
 
 from nanovllm.engine.sequence import Sequence
 
-
+# physical block
 class Block:
 
     def __init__(self, block_id):

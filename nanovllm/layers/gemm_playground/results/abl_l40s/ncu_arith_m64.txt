@@ -1,0 +1,146 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 632854 (/usr/bin/python3.12)
+==PROF== Profiling "_abl_gemm_kernel": 0%....50%....100% - 17 passes
+==PROF== Disconnected from process 632854
+[632854] python3.12@127.0.0.1
+  _abl_gemm_kernel (4, 160, 8)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         8.99
+    SM Frequency                    Ghz         2.25
+    Elapsed Cycles                cycle       636274
+    Memory Throughput                 %        43.87
+    DRAM Throughput                   %        25.53
+    Duration                         us       281.28
+    L1/TEX Cache Throughput           %        26.35
+    L2 Cache Throughput               %        43.87
+    SM Active Cycles              cycle    616644.32
+    Compute (SM) Throughput           %        89.36
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of the device.   
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing workloads in the Compute Workload Analysis section.                                        
+
+    Section: Compute Workload Analysis
+    -------------------- ----------- ------------
+    Metric Name          Metric Unit Metric Value
+    -------------------- ----------- ------------
+    Executed Ipc Active   inst/cycle         2.56
+    Executed Ipc Elapsed  inst/cycle         2.49
+    Issue Slots Busy               %        62.33
+    Issued Ipc Active     inst/cycle         2.56
+    SM Busy                        %        89.36
+    -------------------- ----------- ------------
+
+    OPT   ALU is the highest-utilized pipeline (89.4%) based on elapsed cycles in the workload, taking into account the 
+          rates of its different instructions. It executes integer and logic operations. The pipeline is over-utilized  
+          and likely a performance bottleneck. Based on the number of executed instructions, the highest utilized       
+          pipeline (89.4%) is ALU. It executes integer and logic operations. Comparing the two, the overall pipeline    
+          utilization appears to be caused by frequent, low-latency instructions. See the Profiling Guide               
+          (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-decoder) or hover over the          
+          pipeline name to understand the workloads handled by each pipeline. The Instruction Statistics section shows  
+          the mix of executed instructions for this workload. Check the Warp State Statistics section for which         
+          reasons cause warps to stall.                                                                                 
+
+    Section: Memory Workload Analysis
+    -------------------------------------- ----------- ------------
+    Metric Name                            Metric Unit Metric Value
+    -------------------------------------- ----------- ------------
+    Local Memory Spilling Requests                                0
+    Local Memory Spilling Request Overhead           %      no data
+    Memory Throughput                          Gbyte/s       220.32
+    Mem Busy                                         %        34.36
+    Max Bandwidth                                    %        43.87
+    L1/TEX Hit Rate                                  %        38.35
+    L2 Persisting Size                           Mbyte        18.87
+    L2 Compression Success Rate                      %            0
+    L2 Compression Ratio                                          0
+    L2 Compression Input Sectors                sector            0
+    L2 Hit Rate                                      %        92.44
+    Mem Pipes Busy                                   %        13.13
+    -------------------------------------- ----------- ------------
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------------
+    Metric Name                  Metric Unit Metric Value
+    ---------------------------- ----------- ------------
+    One or More Eligible                   %        63.96
+    Issued Warp Per Scheduler                        0.64
+    No Eligible                            %        36.04
+    Active Warps Per Scheduler          warp         4.73
+    Eligible Warps Per Scheduler        warp         2.00
+    ---------------------------- ----------- ------------
+
+    Section: Warp State Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Warp Cycles Per Issued Instruction             cycle         7.40
+    Warp Cycles Per Executed Instruction           cycle         7.40
+    Avg. Active Threads Per Warp                                   32
+    Avg. Not Predicated Off Threads Per Warp                    31.76
+    ---------------------------------------- ----------- ------------
+
+    WRN   The optional metric smsp__pcsamp_sample_count could not be found. Collecting it as an additional metric could 
+          enable the rule to provide more guidance.                                                                     
+
+    Section: Instruction Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Avg. Executed Instructions Per Scheduler        inst    394348.17
+    Executed Instructions                           inst    223989760
+    Avg. Issued Instructions Per Scheduler          inst    394425.63
+    Issued Instructions                             inst    224033760
+    ---------------------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 7.96%                                                                                           
+          This kernel executes 0 fused and 163840 non-fused FP32 instructions. By converting pairs of non-fused         
+          instructions to their fused (https://docs.nvidia.com/cuda/floating-point/#cuda-and-floating-point),           
+          higher-throughput equivalent, the achieved FP32 performance could be increased by up to 50% (relative to its  
+          current performance).                                                                                         
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                   5120
+    Registers Per Thread             register/thread              96
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block      Kbyte/block            8.51
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM             142
+    Stack Size                                                  1024
+    Threads                                   thread          655360
+    # TPCs                                                        71
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                7.21
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           24
+    Block Limit Registers                 block            5
+    Block Limit Shared Mem                block            6
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           20
+    Theoretical Occupancy                     %        41.67
+    Achieved Occupancy                        %        39.46
+    Achieved Active Warps Per SM           warp        18.94
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 58.33%                                                                                    
+          The 5.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (41.7%) is limited by the number of required      
+          registers.                                                                                                    
+

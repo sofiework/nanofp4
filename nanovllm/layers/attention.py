@@ -7,6 +7,7 @@ from flash_attn import flash_attn_varlen_func, flash_attn_with_kvcache
 from nanovllm.utils.context import get_context
 from nanovllm.utils.kv_quant import fake_quant_kv
 from nanovllm.layers.paged_attn import paged_attn, store_kv_quant
+from nanovllm.layers import paged_attn_triton
 
 
 @triton.jit
@@ -74,10 +75,13 @@ class Attention(nn.Module):
         # all set per-layer by ModelRunner.allocate_kv_cache.
         self.kv_quant_fmt = ""
         self.k_scale = self.v_scale = None
+        self.paged_attn_impl = ""    # "" | "triton", set by ModelRunner.allocate_kv_cache
 
     def forward(self, q: torch.Tensor, k: torch.Tensor, v: torch.Tensor):
         context = get_context()
         fmt = self.kv_quant_fmt
+        # paged_attn_triton needs a power-of-2 head_dim (eagle3 draft head_dim 80 stays on paged_attn.py)
+        use_triton = self.paged_attn_impl == "triton" and self.head_dim & (self.head_dim - 1) == 0
         k_cache, v_cache = self.k_cache, self.v_cache
         has_cache = k_cache.numel() and v_cache.numel()
 
@@ -91,8 +95,13 @@ class Attention(nn.Module):
             if fmt and context.block_tables is not None:
                 # chunked-prefill continuation / prefix cache / spec-verify: read quantized paged cache
                 q_seq, q_ctx = _varlen_query_map(context)
-                o = paged_attn(q, k_cache, v_cache, context.block_tables, q_seq, q_ctx, self.scale,
-                               fmt, self.k_scale, self.v_scale)
+                if use_triton:
+                    o = paged_attn_triton.paged_attn(q, k_cache, v_cache, context.block_tables, q_seq, q_ctx,
+                                                     self.scale, fmt, self.k_scale, self.v_scale,
+                                                     rows=context.attn_rows)
+                else:
+                    o = paged_attn(q, k_cache, v_cache, context.block_tables, q_seq, q_ctx, self.scale,
+                                   fmt, self.k_scale, self.v_scale)
             else:
                 if fmt:    # fresh full prefill: attend on in-hand k,v (fake-quant to match stored cache)
                     k, v = fake_quant_kv(k, fmt), fake_quant_kv(v, fmt)
@@ -107,8 +116,9 @@ class Attention(nn.Module):
             if fmt:
                 B = q.size(0)
                 q_seq = torch.arange(B, dtype=torch.int32, device=q.device)
-                o = paged_attn(q, k_cache, v_cache, context.block_tables, q_seq, context.context_lens,
-                               self.scale, fmt, self.k_scale, self.v_scale)
+                attn = paged_attn_triton.paged_attn if use_triton else paged_attn
+                o = attn(q, k_cache, v_cache, context.block_tables, q_seq, context.context_lens,
+                         self.scale, fmt, self.k_scale, self.v_scale)
             else:
                 o = flash_attn_with_kvcache(q.unsqueeze(1), k_cache, v_cache,
                                             cache_seqlens=context.context_lens, block_table=context.block_tables,

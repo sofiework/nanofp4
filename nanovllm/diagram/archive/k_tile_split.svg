@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<rect width="1000" height="470" fill="#fff"/>
+<text x="170" y="40" font-size="15" font-weight="bold">K tile [BN, D] in smem   (BN = 32 tokens, D = 128)</text>
+<rect x="170" y="70" width="320" height="50" fill="#cfe0fb" stroke="#333"/>
+<text x="162" y="94" text-anchor="end">j = 0</text><text x="162" y="109" text-anchor="end" font-size="11" fill="#555">tokens 0–7</text>
+<rect x="170" y="120" width="320" height="50" fill="#fde2c4" stroke="#333"/>
+<text x="162" y="144" text-anchor="end">j = 1</text><text x="162" y="159" text-anchor="end" font-size="11" fill="#555">tokens 8–15</text>
+<rect x="170" y="170" width="320" height="50" fill="#d6f0d0" stroke="#333"/>
+<text x="162" y="194" text-anchor="end">j = 2</text><text x="162" y="209" text-anchor="end" font-size="11" fill="#555">tokens 16–23</text>
+<rect x="170" y="220" width="320" height="50" fill="#ecd9f7" stroke="#333"/>
+<text x="162" y="244" text-anchor="end">j = 3</text><text x="162" y="259" text-anchor="end" font-size="11" fill="#555">tokens 24–31</text>
+<line x1="210" y1="70" x2="210" y2="270" stroke="#888" stroke-dasharray="3,3"/>
+<line x1="250" y1="70" x2="250" y2="270" stroke="#888" stroke-dasharray="3,3"/>
+<line x1="290" y1="70" x2="290" y2="270" stroke="#888" stroke-dasharray="3,3"/>
+<line x1="330" y1="70" x2="330" y2="270" stroke="#888" stroke-dasharray="3,3"/>
+<line x1="370" y1="70" x2="370" y2="270" stroke="#888" stroke-dasharray="3,3"/>
+<line x1="410" y1="70" x2="410" y2="270" stroke="#888" stroke-dasharray="3,3"/>
+<line x1="450" y1="70" x2="450" y2="270" stroke="#888" stroke-dasharray="3,3"/>
+<rect x="210" y="120" width="40" height="50" fill="none" stroke="#c00" stroke-width="2.5"/>
+<text x="230" y="64" text-anchor="middle" fill="#c00" font-size="12">kk</text>
+<text x="330.0" y="292" text-anchor="middle" font-size="12" fill="#555">kk loop: 8 steps of 16 d   ·   j loop: NJ = 4 n-tiles of 8 tokens</text>
+<text x="330.0" y="312" text-anchor="middle" font-size="12" fill="#555">every warp reads the whole K tile (no warp split)</text>
+<text x="170" y="345" font-size="13" font-weight="bold">→ s[j] = q_frag · k_frag(j)ᵀ  fills S cols 8j..8j+7</text>
+<rect x="170" y="357" width="80" height="40" fill="#cfe0fb" stroke="#333"/>
+<text x="210" y="382" text-anchor="middle">s[0]</text>
+<rect x="250" y="357" width="80" height="40" fill="#fde2c4" stroke="#333"/>
+<text x="290" y="382" text-anchor="middle">s[1]</text>
+<rect x="330" y="357" width="80" height="40" fill="#d6f0d0" stroke="#333"/>
+<text x="370" y="382" text-anchor="middle">s[2]</text>
+<rect x="410" y="357" width="80" height="40" fill="#ecd9f7" stroke="#333"/>
+<text x="450" y="382" text-anchor="middle">s[3]</text>
+<text x="162" y="382" text-anchor="end">S [16, BN]</text>
+<line x1="250" y1="120" x2="580" y2="90" stroke="#c00" stroke-dasharray="4,3"/>
+<line x1="250" y1="170" x2="580" y2="282" stroke="#c00" stroke-dasharray="4,3"/>
+<text x="580" y="40" font-size="15" font-weight="bold">one k_frag: 8 tokens × 16 d → 32 lanes</text>
+<text x="580" y="60" font-size="12" fill="#555">(the B operand [k=16, n=8] of m16n8k16, shown as K rows)</text>
+<rect x="580" y="90" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="604" y="106" text-anchor="middle" font-size="11">L0</text>
+<rect x="628" y="90" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="652" y="106" text-anchor="middle" font-size="11">L1</text>
+<rect x="676" y="90" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="700" y="106" text-anchor="middle" font-size="11">L2</text>
+<rect x="724" y="90" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="748" y="106" text-anchor="middle" font-size="11">L3</text>
+<rect x="772" y="90" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="796" y="106" text-anchor="middle" font-size="11">L0</text>
+<rect x="820" y="90" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="844" y="106" text-anchor="middle" font-size="11">L1</text>
+<rect x="868" y="90" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="892" y="106" text-anchor="middle" font-size="11">L2</text>
+<rect x="916" y="90" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="940" y="106" text-anchor="middle" font-size="11">L3</text>
+<text x="574" y="106" text-anchor="end" font-size="10" fill="#555">0</text>
+<rect x="580" y="114" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="604" y="130" text-anchor="middle" font-size="11">L4</text>
+<rect x="628" y="114" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="652" y="130" text-anchor="middle" font-size="11">L5</text>
+<rect x="676" y="114" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="700" y="130" text-anchor="middle" font-size="11">L6</text>
+<rect x="724" y="114" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="748" y="130" text-anchor="middle" font-size="11">L7</text>
+<rect x="772" y="114" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="796" y="130" text-anchor="middle" font-size="11">L4</text>
+<rect x="820" y="114" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="844" y="130" text-anchor="middle" font-size="11">L5</text>
+<rect x="868" y="114" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="892" y="130" text-anchor="middle" font-size="11">L6</text>
+<rect x="916" y="114" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="940" y="130" text-anchor="middle" font-size="11">L7</text>
+<text x="574" y="130" text-anchor="end" font-size="10" fill="#555">1</text>
+<rect x="580" y="138" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="604" y="154" text-anchor="middle" font-size="11">L8</text>
+<rect x="628" y="138" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="652" y="154" text-anchor="middle" font-size="11">L9</text>
+<rect x="676" y="138" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="700" y="154" text-anchor="middle" font-size="11">L10</text>
+<rect x="724" y="138" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="748" y="154" text-anchor="middle" font-size="11">L11</text>
+<rect x="772" y="138" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="796" y="154" text-anchor="middle" font-size="11">L8</text>
+<rect x="820" y="138" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="844" y="154" text-anchor="middle" font-size="11">L9</text>
+<rect x="868" y="138" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="892" y="154" text-anchor="middle" font-size="11">L10</text>
+<rect x="916" y="138" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="940" y="154" text-anchor="middle" font-size="11">L11</text>
+<text x="574" y="154" text-anchor="end" font-size="10" fill="#555">2</text>
+<rect x="580" y="162" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="604" y="178" text-anchor="middle" font-size="11">L12</text>
+<rect x="628" y="162" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="652" y="178" text-anchor="middle" font-size="11">L13</text>
+<rect x="676" y="162" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="700" y="178" text-anchor="middle" font-size="11">L14</text>
+<rect x="724" y="162" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="748" y="178" text-anchor="middle" font-size="11">L15</text>
+<rect x="772" y="162" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="796" y="178" text-anchor="middle" font-size="11">L12</text>
+<rect x="820" y="162" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="844" y="178" text-anchor="middle" font-size="11">L13</text>
+<rect x="868" y="162" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="892" y="178" text-anchor="middle" font-size="11">L14</text>
+<rect x="916" y="162" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="940" y="178" text-anchor="middle" font-size="11">L15</text>
+<text x="574" y="178" text-anchor="end" font-size="10" fill="#555">3</text>
+<rect x="580" y="186" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="604" y="202" text-anchor="middle" font-size="11">L16</text>
+<rect x="628" y="186" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="652" y="202" text-anchor="middle" font-size="11">L17</text>
+<rect x="676" y="186" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="700" y="202" text-anchor="middle" font-size="11">L18</text>
+<rect x="724" y="186" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="748" y="202" text-anchor="middle" font-size="11">L19</text>
+<rect x="772" y="186" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="796" y="202" text-anchor="middle" font-size="11">L16</text>
+<rect x="820" y="186" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="844" y="202" text-anchor="middle" font-size="11">L17</text>
+<rect x="868" y="186" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="892" y="202" text-anchor="middle" font-size="11">L18</text>
+<rect x="916" y="186" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="940" y="202" text-anchor="middle" font-size="11">L19</text>
+<text x="574" y="202" text-anchor="end" font-size="10" fill="#555">4</text>
+<rect x="580" y="210" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="604" y="226" text-anchor="middle" font-size="11">L20</text>
+<rect x="628" y="210" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="652" y="226" text-anchor="middle" font-size="11">L21</text>
+<rect x="676" y="210" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="700" y="226" text-anchor="middle" font-size="11">L22</text>
+<rect x="724" y="210" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="748" y="226" text-anchor="middle" font-size="11">L23</text>
+<rect x="772" y="210" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="796" y="226" text-anchor="middle" font-size="11">L20</text>
+<rect x="820" y="210" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="844" y="226" text-anchor="middle" font-size="11">L21</text>
+<rect x="868" y="210" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="892" y="226" text-anchor="middle" font-size="11">L22</text>
+<rect x="916" y="210" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="940" y="226" text-anchor="middle" font-size="11">L23</text>
+<text x="574" y="226" text-anchor="end" font-size="10" fill="#555">5</text>
+<rect x="580" y="234" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="604" y="250" text-anchor="middle" font-size="11">L24</text>
+<rect x="628" y="234" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="652" y="250" text-anchor="middle" font-size="11">L25</text>
+<rect x="676" y="234" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="700" y="250" text-anchor="middle" font-size="11">L26</text>
+<rect x="724" y="234" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="748" y="250" text-anchor="middle" font-size="11">L27</text>
+<rect x="772" y="234" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="796" y="250" text-anchor="middle" font-size="11">L24</text>
+<rect x="820" y="234" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="844" y="250" text-anchor="middle" font-size="11">L25</text>
+<rect x="868" y="234" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="892" y="250" text-anchor="middle" font-size="11">L26</text>
+<rect x="916" y="234" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="940" y="250" text-anchor="middle" font-size="11">L27</text>
+<text x="574" y="250" text-anchor="end" font-size="10" fill="#555">6</text>
+<rect x="580" y="258" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="604" y="274" text-anchor="middle" font-size="11">L28</text>
+<rect x="628" y="258" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="652" y="274" text-anchor="middle" font-size="11">L29</text>
+<rect x="676" y="258" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="700" y="274" text-anchor="middle" font-size="11">L30</text>
+<rect x="724" y="258" width="48" height="24" fill="#e8f1ff" stroke="#bbb" stroke-width="0.6"/>
+<text x="748" y="274" text-anchor="middle" font-size="11">L31</text>
+<rect x="772" y="258" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="796" y="274" text-anchor="middle" font-size="11">L28</text>
+<rect x="820" y="258" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="844" y="274" text-anchor="middle" font-size="11">L29</text>
+<rect x="868" y="258" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="892" y="274" text-anchor="middle" font-size="11">L30</text>
+<rect x="916" y="258" width="48" height="24" fill="#fff3e0" stroke="#bbb" stroke-width="0.6"/>
+<text x="940" y="274" text-anchor="middle" font-size="11">L31</text>
+<text x="574" y="274" text-anchor="end" font-size="10" fill="#555">7</text>
+<rect x="580" y="90" width="192" height="192" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="772" y="90" width="192" height="192" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="676" y="300" text-anchor="middle" font-size="12">b0: d kk+2t, +1</text>
+<text x="868" y="300" text-anchor="middle" font-size="12">b1: d kk+2t+8, +9</text>
+<text x="554" y="190" text-anchor="end" font-size="12">token</text><text x="554" y="205" text-anchor="end" font-size="12">8j+g</text>
+<text x="580" y="332" font-size="12">cell = lane holding that bf16 pair;  g = lane/4,  t = lane%4</text>
+<text x="580" y="352" font-size="12">kr = &amp;k_smem[(8j + g)·LDK + kk + 2t];   b0 = *kr,  b1 = *(kr + 8)</text>
+<text x="580" y="372" font-size="12">K row-major in smem = Kᵀ column-major → exactly mma .col B</text>
+<text x="580" y="392" font-size="12">vs q_frag (A, 16×16): four 8×8 blocks a0..a3</text>
+<text x="580" y="412" font-size="12">vs k_frag (B, 16×8):  two 8×8 blocks b0, b1</text>
+<text x="580" y="432" font-size="12">vs s[j]   (C, 16×8):  two 8×8 blocks c0c1 / c2c3</text>
+</svg>

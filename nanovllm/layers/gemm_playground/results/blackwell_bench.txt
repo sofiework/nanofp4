@@ -1,0 +1,27 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+  "cap": "sm_120",
+  "torch": "2.9.0a0+145a3a7bda.nv25.10",
+  "cuda": "13.0",
+  "K": 5120,
+  "N": 10240,
+  "group": 16,
+  "block": "16x16",
+  "split_k": "none"
+}
+
+=== correctness (vs dequant_nvfp4 @ x, fp32) ===
+  M=    1  mean_rel=1.745e-04  max_rel=2.287e-04
+  M=   64  mean_rel=1.759e-04  max_rel=4.262e-04
+  M=  512  mean_rel=1.760e-04  max_rel=3.998e-04
+
+=== timing (median, ms) ===
+phase        M   naive ms   bf16 mm  vs dense   GFLOP/s
+decode       1     0.7410    0.1417      5.2x     141.5
+decode       8     1.8320    0.1476     12.4x     457.9
+decode      32     4.5715    0.1504     30.4x     734.0
+decode      64     8.6165    0.1531     56.3x     778.8
+prefill    512    67.2332    0.3685    182.5x     798.5
+prefill   2048   267.7448    1.1796    227.0x     802.1
+
+wrote /home/hice1/yfeng435/scratch/naive_bench_bw/out/results_naive.json

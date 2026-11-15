@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "gpu": "NVIDIA L40S",
+    "cap": "sm_89",
+    "M": 2048,
+    "K": 5120,
+    "N": 10240,
+    "group": 16,
+    "BM": 128,
+    "BN": 128,
+    "BK": 64,
+    "num_warps": 8,
+    "iters": 80,
+    "ctas": 1280,
+    "scale_dtype": "fp8",
+    "num_stages": 4,
+    "sm_clock_hz": 2520000
+  },
+  "sizes": {
+    "x tile global->reg": 16384,
+    "weight global->reg": 4096,
+    "scale apply": 512
+  },
+  "arms": {
+    "arith": {
+      "instrumented_ms": 10.234368324279785,
+      "uninstrumented_ms": 2.9675519466400146,
+      "inflation": 3.448757935262957,
+      "iter_ns_instrumented": 11727.629667020325,
+      "phases": {
+        "x tile global->reg": 545.6035234063745,
+        "weight global->reg": 970.9933860572205,
+        "decode": 5842.5418480065255,
+        "scale apply": 3543.9131652736883,
+        "dot": 824.5777442765173
+      },
+      "starts_ns": [
+        0.0,
+        545.6035234063745,
+        1516.596909463595,
+        7359.13875747012,
+        10903.051922743809,
+        11727.629667020325
+      ],
+      "frac": {
+        "x tile global->reg": 0.04652291544818175,
+        "weight global->reg": 0.08279536561320525,
+        "decode": 0.4981860797017269,
+        "scale apply": 0.3021849483565847,
+        "dot": 0.07031069088030131
+      },
+      "n_regs": 255,
+      "n_spills": 200,
+      "smem": 62080
+    },
+    "lut": {
+      "instrumented_ms": 2.0500481128692627,
+      "uninstrumented_ms": 2.046976089477539,
+      "inflation": 1.00150076173704,
+      "iter_ns_instrumented": 2495.045479314626,
+      "phases": {
+        "x tile global->reg": 245.46991833391073,
+        "weight global->reg": 311.44764240140887,
+        "decode": 778.7946087028698,
+        "scale apply": 323.8566070861482,
+        "dot": 835.4767027902882
+      },
+      "starts_ns": [
+        0.0,
+        245.46991833391073,
+        556.9175607353196,
+        1335.7121694381894,
+        1659.5687765243376,
+        2495.045479314626
+      ],
+      "frac": {
+        "x tile global->reg": 0.09838294346495834,
+        "weight global->reg": 0.12482643903026637,
+        "decode": 0.3121364380567524,
+        "scale apply": 0.12979988131322948,
+        "dot": 0.3348542981347934
+      },
+      "n_regs": 240,
+      "n_spills": 0,
+      "smem": 57600
+    }
+  }
+}

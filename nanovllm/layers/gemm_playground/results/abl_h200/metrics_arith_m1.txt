@@ -1,0 +1,37 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 487669 (/usr/bin/python3.12)
+==PROF== Profiling "_abl_gemm_kernel": 0%....50%....100% - 12 passes
+==PROF== Disconnected from process 487669
+[487669] python3.12@127.0.0.1
+  _abl_gemm_kernel (1, 160, 8)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 9.0
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ------------------------------------------------------------------------- --------------- ------------
+    Metric Name                                                                   Metric Unit Metric Value
+    ------------------------------------------------------------------------- --------------- ------------
+    gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed                                  %         6.14
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                            83
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                                         41096
+    l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum                                                 227840
+    l1tex__t_sector_hit_rate.pct                                                            %        64.83
+    l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum                                     sector      3338240
+    l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum                                      sector            0
+    l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum                                      sector            0
+    launch__registers_per_thread                                              register/thread           96
+    lts__t_sector_hit_rate.pct                                                              %        61.91
+    sm__throughput.avg.pct_of_peak_sustained_elapsed                                        %        84.59
+    sm__warps_active.avg.pct_of_peak_sustained_active                                       %        25.39
+    smsp__average_warps_issue_stalled_lg_throttle_per_issue_active.ratio                 inst            0
+    smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio             inst         0.11
+    smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio                inst         0.03
+    smsp__average_warps_issue_stalled_no_instruction_per_issue_active.ratio              inst         0.03
+    smsp__average_warps_issue_stalled_short_scoreboard_per_issue_active.ratio            inst         0.08
+    smsp__inst_executed.sum                                                              inst     55523840
+    smsp__inst_executed_op_global_ld.sum                                                 inst       112640
+    smsp__inst_executed_op_shared_ld.sum                                                 inst       609280
+    smsp__inst_executed_op_shared_st.sum                                                 inst       122880
+    smsp__inst_executed_pipe_alu.sum                                                     inst     39854080
+    smsp__inst_executed_pipe_fma.sum                                                     inst      8693760
+    smsp__inst_executed_pipe_lsu.sum                                                     inst      1212160
+    ------------------------------------------------------------------------- --------------- ------------
+

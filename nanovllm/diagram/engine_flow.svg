@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1000" viewBox="0 0 1860 1000" font-family="Inter, Helvetica, Arial, sans-serif"><rect width="1860" height="1000" fill="#ffffff"/><text x="50" y="60" font-size="34" fill="#1a1a1a" text-anchor="start" font-weight="700">nano-vllm: data flow</text>
+<text x="50" y="95" font-size="18" fill="#868e96" text-anchor="start" font-weight="400">one engine step = schedule → forward → sample → update; repeats until every sequence finishes</text>
+<rect x="30.0" y="260.0" width="140" height="60" rx="10" fill="#f1f3f5" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="100" y="296.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">prompts</text>
+<rect x="30.0" y="760.0" width="140" height="60" rx="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2.2"/>
+<text x="100" y="796.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">text out</text>
+<rect x="220" y="170" width="300" height="710" rx="16" fill="#f8f9fa" stroke="#1a1a1a" stroke-width="2.6"/>
+<text x="370.0" y="204" font-size="22" fill="#1a1a1a" text-anchor="middle" font-weight="700">LLMEngine</text>
+<rect x="250.0" y="255.0" width="240" height="70" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="370.0" y="283.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">tokenize</text>
+<text x="370.0" y="308.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">→ Sequence</text>
+<rect x="250.0" y="395.0" width="240" height="150" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="370.0" y="451.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">step() loop</text>
+<text x="370.0" y="476.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">until all</text>
+<text x="370.0" y="501.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">finished</text>
+<rect x="250.0" y="755.0" width="240" height="70" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="370.0" y="796.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">detokenize</text>
+<rect x="620" y="170" width="320" height="710" rx="16" fill="#fff9f2" stroke="#e8590c" stroke-width="2.6"/>
+<text x="780.0" y="204" font-size="22" fill="#e8590c" text-anchor="middle" font-weight="700">Scheduler</text>
+<rect x="650.0" y="255.0" width="260" height="70" rx="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2.2"/>
+<text x="780.0" y="283.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">waiting / running</text>
+<text x="780.0" y="308.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">queues</text>
+<rect x="650.0" y="395.0" width="260" height="70" rx="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2.2"/>
+<text x="780.0" y="423.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">schedule()</text>
+<text x="780.0" y="448.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">pick decode + prefill</text>
+<rect x="650.0" y="590.0" width="260" height="70" rx="10" fill="#f3f0ff" stroke="#7048e8" stroke-width="2.2"/>
+<text x="780.0" y="618.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">BlockManager</text>
+<text x="780.0" y="643.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">KV block ids</text>
+<rect x="650.0" y="755.0" width="260" height="70" rx="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2.2"/>
+<text x="780.0" y="783.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">postprocess()</text>
+<text x="780.0" y="808.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">append token, finish</text>
+<path d="M780.0,325 L780.0,395" fill="none" stroke="#e8590c" stroke-width="2.3" />
+<polygon points="780.0,395.0 773.5,382.0 786.5,382.0" fill="#e8590c"/>
+<path d="M740.0,465 L740.0,590" fill="none" stroke="#7048e8" stroke-width="2.3" />
+<polygon points="740.0,590.0 733.5,577.0 746.5,577.0" fill="#7048e8"/>
+<text x="730.0" y="565" font-size="15" fill="#7048e8" text-anchor="end" font-weight="600">allocate</text>
+<path d="M820.0,755 L820.0,660" fill="none" stroke="#7048e8" stroke-width="2.3" />
+<polygon points="820.0,660.0 826.5,673.0 813.5,673.0" fill="#7048e8"/>
+<text x="830.0" y="715" font-size="15" fill="#7048e8" text-anchor="start" font-weight="600">free</text>
+<rect x="1040" y="170" width="320" height="710" rx="16" fill="#f3f9ff" stroke="#1971c2" stroke-width="2.6"/>
+<text x="1200.0" y="204" font-size="22" fill="#1971c2" text-anchor="middle" font-weight="700">ModelRunner</text>
+<rect x="1070.0" y="480.0" width="260" height="80" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2.2"/>
+<text x="1200.0" y="513.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">prepare inputs</text>
+<text x="1200.0" y="538.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">ids, positions, slots</text>
+<rect x="1070.0" y="610.0" width="260" height="80" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2.2"/>
+<text x="1200.0" y="643.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">run model</text>
+<text x="1200.0" y="668.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">eager | CUDA graph</text>
+<rect x="1070.0" y="755.0" width="260" height="70" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2.2"/>
+<text x="1200.0" y="796.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">Sampler</text>
+<path d="M1200.0,560 L1200.0,610" fill="none" stroke="#1971c2" stroke-width="2.3" />
+<polygon points="1200.0,610.0 1193.5,597.0 1206.5,597.0" fill="#1971c2"/>
+<path d="M1200.0,690 L1200.0,755" fill="none" stroke="#1971c2" stroke-width="2.3" />
+<polygon points="1200.0,755.0 1193.5,742.0 1206.5,742.0" fill="#1971c2"/>
+<text x="1210.0" y="728" font-size="15" fill="#1971c2" text-anchor="start" font-weight="600">logits</text>
+<rect x="1450" y="380" width="320" height="360" rx="16" fill="#f8f9fa" stroke="#1a1a1a" stroke-width="2.6"/>
+<text x="1610.0" y="414" font-size="22" fill="#1a1a1a" text-anchor="middle" font-weight="700">Qwen3 × N layers</text>
+<rect x="1475.0" y="440.0" width="270" height="60" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1610.0" y="476.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">proj · norm · RoPE</text>
+<rect x="1475.0" y="540.0" width="270" height="60" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1610.0" y="576.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Attention</text>
+<rect x="1475.0" y="645.0" width="270" height="50" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="1610.0" y="676.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="400">MLP</text>
+<path d="M1610.0,500 L1610.0,540" fill="none" stroke="#1a1a1a" stroke-width="2.3" />
+<polygon points="1610.0,540.0 1603.5,527.0 1616.5,527.0" fill="#1a1a1a"/>
+<path d="M1610.0,600 L1610.0,645" fill="none" stroke="#1a1a1a" stroke-width="2.3" />
+<polygon points="1610.0,645.0 1603.5,632.0 1616.5,632.0" fill="#1a1a1a"/>
+<rect x="1475.0" y="835.0" width="270" height="70" rx="10" fill="#f3f0ff" stroke="#7048e8" stroke-width="2.2"/>
+<text x="1610.0" y="863.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">KV cache pool</text>
+<text x="1610.0" y="888.8" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">paged blocks</text>
+<path d="M1550.0,600 L1550.0,835" fill="none" stroke="#7048e8" stroke-width="2.3" />
+<polygon points="1550.0,835.0 1543.5,822.0 1556.5,822.0" fill="#7048e8"/>
+<text x="1540.0" y="790" font-size="15" fill="#7048e8" text-anchor="end" font-weight="600">write k,v</text>
+<path d="M1670.0,835 L1670.0,600" fill="none" stroke="#7048e8" stroke-width="2.3" />
+<polygon points="1670.0,600.0 1676.5,613.0 1663.5,613.0" fill="#7048e8"/>
+<text x="1680.0" y="790" font-size="15" fill="#7048e8" text-anchor="start" font-weight="600">paged read</text>
+<path d="M170,290 L250.0,290" fill="none" stroke="#1a1a1a" stroke-width="2.3" />
+<polygon points="250.0,290.0 237.0,296.5 237.0,283.5" fill="#1a1a1a"/>
+<path d="M490.0,290 L650.0,290" fill="none" stroke="#1a1a1a" stroke-width="2.3" />
+<polygon points="650.0,290.0 637.0,296.5 637.0,283.5" fill="#1a1a1a"/>
+<text x="570" y="280" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="600">add seq</text>
+<path d="M490.0,415 L650.0,415" fill="none" stroke="#1a1a1a" stroke-width="2.3" />
+<polygon points="650.0,415.0 637.0,421.5 637.0,408.5" fill="#1a1a1a"/>
+<text x="570" y="405" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="600">1 schedule</text>
+<path d="M650.0,450 L490.0,450" fill="none" stroke="#e8590c" stroke-width="2.3" />
+<polygon points="490.0,450.0 503.0,443.5 503.0,456.5" fill="#e8590c"/>
+<text x="570" y="475" font-size="15" fill="#e8590c" text-anchor="middle" font-weight="600">seqs</text>
+<path d="M490.0,520 L1070.0,520" fill="none" stroke="#1a1a1a" stroke-width="2.3" />
+<polygon points="1070.0,520.0 1057.0,526.5 1057.0,513.5" fill="#1a1a1a"/>
+<text x="570" y="510" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="600">2 run</text>
+<path d="M1330.0,650 L1450,650" fill="none" stroke="#1971c2" stroke-width="2.3" />
+<polygon points="1450.0,650.0 1437.0,656.5 1437.0,643.5" fill="#1971c2"/>
+<text x="1405.0" y="640" font-size="15" fill="#1971c2" text-anchor="middle" font-weight="600">3 forward</text>
+<path d="M1450,700 L1330.0,700" fill="none" stroke="#1a1a1a" stroke-width="2.3" />
+<polygon points="1330.0,700.0 1343.0,693.5 1343.0,706.5" fill="#1a1a1a"/>
+<text x="1405.0" y="725" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="600">hidden</text>
+<path d="M1070.0,790 L910.0,790" fill="none" stroke="#1971c2" stroke-width="2.3" />
+<polygon points="910.0,790.0 923.0,783.5 923.0,796.5" fill="#1971c2"/>
+<text x="990.0" y="780" font-size="15" fill="#1971c2" text-anchor="middle" font-weight="600">4 token ids</text>
+<path d="M650.0,790 L490.0,790" fill="none" stroke="#2f9e44" stroke-width="2.3" />
+<polygon points="490.0,790.0 503.0,783.5 503.0,796.5" fill="#2f9e44"/>
+<text x="570" y="780" font-size="15" fill="#2f9e44" text-anchor="middle" font-weight="600">finished</text>
+<path d="M250.0,790 L170,790" fill="none" stroke="#2f9e44" stroke-width="2.3" />
+<polygon points="170.0,790.0 183.0,783.5 183.0,796.5" fill="#2f9e44"/></svg>

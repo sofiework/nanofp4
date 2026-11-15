@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "mode": "lut",
+    "kernel": "ablation_decode.py decode=lut",
+    "gpu": "NVIDIA L40S",
+    "cap": "sm_89",
+    "model": "Qwen3-32B_nvfp4",
+    "max_tokens": 256,
+    "cuda_graphs": true
+  },
+  "rows": [
+    {
+      "pid": "code",
+      "mode": "lut",
+      "gen": 256,
+      "prompt_tokens": 25,
+      "ttft_ms": 1031.509,
+      "itl_mean_ms": 75.839,
+      "itl_p50_ms": 75.709,
+      "itl_p99_ms": 78.458,
+      "decode_tok_s": 13.19,
+      "text_sha": "179327df767d"
+    },
+    {
+      "pid": "qa",
+      "mode": "lut",
+      "gen": 256,
+      "prompt_tokens": 21,
+      "ttft_ms": 174.105,
+      "itl_mean_ms": 75.751,
+      "itl_p50_ms": 75.681,
+      "itl_p99_ms": 78.404,
+      "decode_tok_s": 13.2,
+      "text_sha": "17322063ac3e"
+    },
+    {
+      "pid": "math",
+      "mode": "lut",
+      "gen": 256,
+      "prompt_tokens": 34,
+      "ttft_ms": 174.594,
+      "itl_mean_ms": 76.027,
+      "itl_p50_ms": 76.231,
+      "itl_p99_ms": 78.505,
+      "decode_tok_s": 13.15,
+      "text_sha": "8d6ed0b416b3"
+    },
+    {
+      "pid": "story",
+      "mode": "lut",
+      "gen": 256,
+      "prompt_tokens": 25,
+      "ttft_ms": 173.573,
+      "itl_mean_ms": 75.837,
+      "itl_p50_ms": 75.712,
+      "itl_p99_ms": 78.427,
+      "decode_tok_s": 13.19,
+      "text_sha": "fd5e45b69c94"
+    }
+  ]
+}

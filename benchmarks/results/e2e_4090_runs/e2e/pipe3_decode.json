@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "model": "Qwen3-32B_nvfp4",
+    "kv_blocks": 105,
+    "block": 256
+  },
+  "rows": [
+    {
+      "ctx": 16384,
+      "prompt": 16320,
+      "ttft_ms": 10956.611368000267,
+      "itl_mean_ms": 28.505238687500878,
+      "itl_p50_ms": 28.480001000389166,
+      "itl_min_ms": 28.40731299966137,
+      "itl_max_ms": 29.62739599934139,
+      "steps": 64
+    }
+  ]
+}

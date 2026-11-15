@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1766" height="1160" viewBox="0 0 1766 1160">
+<defs>
+<marker id="h-b9690b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b9690b"/></marker>
+<marker id="h-4b4f58" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4b4f58"/></marker>
+<marker id="h-7b4bab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b4bab"/></marker>
+<marker id="h-0f7a5f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f7a5f"/></marker>
+<marker id="h-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker>
+<marker id="h-2f6fb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f6fb3"/></marker>
+<marker id="h-1b7a46" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1b7a46"/></marker>
+<pattern id="hz" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#c0392b" stroke-width="2" opacity="0.28"/></pattern>
+</defs>
+<rect x="0.0" y="0.0" width="1766.0" height="1160.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1.0"/>
+<text x="28.0" y="42.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#15171c" text-anchor="start" font-weight="700">NVFP4 weight + scale → tensor core: transfers on a wall clock</text>
+<text x="28.0" y="66.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="400">L40S sm_89 · M=2048 · tile 128×128×64 · one K-loop iteration · x = nanoseconds</text>
+<text x="28.0" y="86.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="400">Arrow span = [start, end]. Source: %clock (SR_CLOCKLO) stamped per phase boundary.</text>
+<text x="28.0" y="116.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#7b4bab" text-anchor="start" font-weight="700">LUT decode — endpoints measured</text>
+<text x="28.0" y="135.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400">instrumented 2.050 ms vs uninstrumented 2.047 ms = 1.00× — the stamps are free, because this arm has no software pipeline left to disturb</text>
+<rect x="196.0" y="158.0" width="1420.0" height="62.0" rx="0" fill="#eef1f5" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="193.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">DRAM</text>
+<rect x="196.0" y="220.0" width="1420.0" height="62.0" rx="0" fill="#e7ebf0" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="255.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">L2</text>
+<rect x="196.0" y="282.0" width="1420.0" height="62.0" rx="0" fill="#eef1f5" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="317.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">L1 / TEX</text>
+<rect x="196.0" y="344.0" width="1420.0" height="62.0" rx="0" fill="#e7ebf0" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="379.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">SMEM</text>
+<rect x="196.0" y="406.0" width="1420.0" height="62.0" rx="0" fill="#eef1f5" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="441.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">REGISTERS</text>
+<rect x="196.0" y="468.0" width="1420.0" height="62.0" rx="0" fill="#e7ebf0" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="503.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">TENSOR CORE</text>
+<line x1="196.0" y1="158" x2="196.0" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="196.0" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">0</text>
+<line x1="365.0" y1="158" x2="365.0" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="365.0" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">500</text>
+<line x1="534.1" y1="158" x2="534.1" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="534.1" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">1000</text>
+<line x1="703.1" y1="158" x2="703.1" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="703.1" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">1500</text>
+<line x1="872.2" y1="158" x2="872.2" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="872.2" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">2000</text>
+<line x1="1041.2" y1="158" x2="1041.2" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="1041.2" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">2500</text>
+<line x1="1210.3" y1="158" x2="1210.3" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="1210.3" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">3000</text>
+<line x1="1379.3" y1="158" x2="1379.3" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="1379.3" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">3500</text>
+<line x1="1548.4" y1="158" x2="1548.4" y2="530" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="1548.4" y="546.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">4000</text>
+<text x="906.0" y="562.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400">ns</text>
+<path d="M 196.0 189.0 L 279.0 189.0 L 279.0 375.0" fill="none" stroke="#2f6fb3" stroke-width="2.6" marker-end="url(#h-2f6fb3)" stroke-linejoin="round"/>
+<circle cx="196.0" cy="189.0" r="3.4" fill="#2f6fb3"/>
+<rect x="196.0" y="185.0" width="83.0" height="8.0" rx="4" fill="#2f6fb333" stroke="none" stroke-width="1.0"/>
+<text x="237.5" y="178.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.6" fill="#2f6fb3" text-anchor="middle" font-weight="700">x tile  246 ns</text>
+<text x="237.5" y="206.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.8" fill="#6b7280" text-anchor="middle" font-weight="400">16 KB  cp.async</text>
+<path d="M 279.0 189.0 L 384.3 189.0 L 384.3 437.0" fill="none" stroke="#b9690b" stroke-width="2.6" marker-end="url(#h-b9690b)" stroke-linejoin="round"/>
+<circle cx="279.0" cy="189.0" r="3.4" fill="#b9690b"/>
+<rect x="279.0" y="185.0" width="105.3" height="8.0" rx="4" fill="#b9690b33" stroke="none" stroke-width="1.0"/>
+<text x="331.6" y="158.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.6" fill="#b9690b" text-anchor="middle" font-weight="700">packed weight  311 ns</text>
+<text x="331.6" y="226.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.8" fill="#6b7280" text-anchor="middle" font-weight="400">4 KB  LDG, blocking</text>
+<path d="M 384.3 313.0 L 647.6 313.0 L 647.6 437.0" fill="none" stroke="#7b4bab" stroke-width="2.6" marker-end="url(#h-7b4bab)" stroke-linejoin="round"/>
+<circle cx="384.3" cy="313.0" r="3.4" fill="#7b4bab"/>
+<rect x="384.3" y="309.0" width="263.3" height="8.0" rx="4" fill="#7b4bab33" stroke="none" stroke-width="1.0"/>
+<text x="515.9" y="302.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.6" fill="#7b4bab" text-anchor="middle" font-weight="700">LUT gather  779 ns</text>
+<text x="515.9" y="330.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.8" fill="#6b7280" text-anchor="middle" font-weight="400">32 B table, 8192 reads</text>
+<path d="M 647.6 189.0 L 757.1 189.0 L 757.1 437.0" fill="none" stroke="#0f7a5f" stroke-width="2.6" marker-end="url(#h-0f7a5f)" stroke-linejoin="round"/>
+<circle cx="647.6" cy="189.0" r="3.4" fill="#0f7a5f"/>
+<rect x="647.6" y="185.0" width="109.5" height="8.0" rx="4" fill="#0f7a5f33" stroke="none" stroke-width="1.0"/>
+<text x="702.3" y="158.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.6" fill="#0f7a5f" text-anchor="middle" font-weight="700">per-group scale  324 ns</text>
+<text x="702.3" y="226.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.8" fill="#6b7280" text-anchor="middle" font-weight="400">512 B  LDG</text>
+<path d="M 757.1 437.0 L 1039.6 437.0 L 1039.6 499.0" fill="none" stroke="#1b7a46" stroke-width="2.6" marker-end="url(#h-1b7a46)" stroke-linejoin="round"/>
+<circle cx="757.1" cy="437.0" r="3.4" fill="#1b7a46"/>
+<rect x="757.1" y="433.0" width="282.5" height="8.0" rx="4" fill="#1b7a4633" stroke="none" stroke-width="1.0"/>
+<text x="898.3" y="426.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.6" fill="#1b7a46" text-anchor="middle" font-weight="700">mma.sync  836 ns</text>
+<line x1="1039.6" y1="152" x2="1039.6" y2="534" stroke="#15171c" stroke-width="1.6"/>
+<text x="1047.6" y="172.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#15171c" text-anchor="start" font-weight="700">iteration = 2495 ns</text>
+<text x="28.0" y="638.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#c0392b" text-anchor="start" font-weight="700">arithmetic decode — endpoints NOT resolvable</text>
+<text x="28.0" y="657.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400">loads are issued by cp.async three iterations ahead, so phases overlap; stamping the boundaries serialises them and inflates the kernel 3.45×</text>
+<rect x="196.0" y="680.0" width="1420.0" height="62.0" rx="0" fill="#eef1f5" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="715.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">DRAM</text>
+<rect x="196.0" y="742.0" width="1420.0" height="62.0" rx="0" fill="#e7ebf0" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="777.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">L2</text>
+<rect x="196.0" y="804.0" width="1420.0" height="62.0" rx="0" fill="#eef1f5" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="839.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">L1 / TEX</text>
+<rect x="196.0" y="866.0" width="1420.0" height="62.0" rx="0" fill="#e7ebf0" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="901.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">SMEM</text>
+<rect x="196.0" y="928.0" width="1420.0" height="62.0" rx="0" fill="#eef1f5" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="963.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">REGISTERS</text>
+<rect x="196.0" y="990.0" width="1420.0" height="62.0" rx="0" fill="#e7ebf0" stroke="#ccd2da" stroke-width="0.7"/>
+<text x="184.0" y="1025.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#15171c" text-anchor="end" font-weight="700">TENSOR CORE</text>
+<line x1="196.0" y1="680" x2="196.0" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="196.0" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">0</text>
+<line x1="365.0" y1="680" x2="365.0" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="365.0" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">500</text>
+<line x1="534.1" y1="680" x2="534.1" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="534.1" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">1000</text>
+<line x1="703.1" y1="680" x2="703.1" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="703.1" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">1500</text>
+<line x1="872.2" y1="680" x2="872.2" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="872.2" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">2000</text>
+<line x1="1041.2" y1="680" x2="1041.2" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="1041.2" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">2500</text>
+<line x1="1210.3" y1="680" x2="1210.3" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="1210.3" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">3000</text>
+<line x1="1379.3" y1="680" x2="1379.3" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="1379.3" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">3500</text>
+<line x1="1548.4" y1="680" x2="1548.4" y2="1052" stroke="#ccd2da" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="1548.4" y="1068.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="400">4000</text>
+<text x="906.0" y="1084.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400">ns</text>
+<rect x="196.0" y="695.0" width="1420.0" height="206.0" rx="6" fill="#ffffff" stroke="#c0392b" stroke-width="1.0" stroke-dasharray="5 4"/>
+<rect x="196.0" y="695.0" width="1420" height="206.0" rx="6" fill="url(#hz)"/>
+<text x="209.5" y="715.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#c0392b" text-anchor="start" font-weight="700">cp.async in flight for iterations k+1 … k+3</text>
+<text x="209.5" y="777.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#c0392b" text-anchor="start" font-weight="400">issued ~3 iterations earlier — no start/end</text>
+<text x="209.5" y="839.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#c0392b" text-anchor="start" font-weight="400">inside this iteration</text>
+<rect x="196.0" y="888.0" width="57.1" height="18.0" rx="4" fill="#2f6fb3cc" stroke="#2f6fb3" stroke-width="1.0"/>
+<rect x="253.1" y="888.0" width="47.0" height="18.0" rx="4" fill="#2f6fb3cc" stroke="#2f6fb3" stroke-width="1.0"/>
+<text x="308.1" y="901.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.4" fill="#2f6fb3" text-anchor="start" font-weight="700">SMEM→REG 308 ns</text>
+<rect x="300.1" y="948.0" width="917.8" height="22.0" rx="4" fill="#4b4f58cc" stroke="#4b4f58" stroke-width="1.0"/>
+<text x="759.0" y="963.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.6" fill="#ffffff" text-anchor="middle" font-weight="700">decode ALU  2,715 ns</text>
+<rect x="1217.9" y="948.0" width="211.1" height="22.0" rx="4" fill="#aab1bbcc" stroke="#aab1bb" stroke-width="1.0"/>
+<rect x="1429.0" y="1011.0" width="131.6" height="20.0" rx="4" fill="#1b7a46cc" stroke="#1b7a46" stroke-width="1.0"/>
+<text x="1437.0" y="1025.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.4" fill="#1b7a46" text-anchor="start" font-weight="700">mma.sync 389 ns</text>
+<line x1="1583.8" y1="674" x2="1583.8" y2="1056" stroke="#15171c" stroke-width="1.6"/>
+<text x="1591.8" y="694.0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#15171c" text-anchor="start" font-weight="700">iteration = 4,105 ns</text>
+<text x="1591.8" y="710.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.8" fill="#6b7280" text-anchor="start" font-weight="400">durations ncu PC-sampled</text>
+<text x="1591.8" y="724.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.8" fill="#c0392b" text-anchor="start" font-weight="400">positions = program order</text>
+</svg>

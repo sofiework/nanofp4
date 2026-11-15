@@ -1,0 +1,444 @@
+{
+  "arith": {
+    "duration_ns": 2960000.0,
+    "total_samples": 234382,
+    "phases": {
+      "control / addressing": {
+        "samples": 35651,
+        "frac": 0.1521063904224727,
+        "ns": 450234.9156505192,
+        "inst": 433336320,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "IMAD",
+            245432320
+          ],
+          [
+            "ISETP",
+            95713280
+          ],
+          [
+            "IADD3",
+            28968960
+          ],
+          [
+            "SGXT",
+            26265600
+          ]
+        ]
+      },
+      "decode ALU": {
+        "samples": 155008,
+        "frac": 0.6613477144149295,
+        "ns": 1957589.2346681913,
+        "inst": 1417912320,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "PRMT",
+            367001600
+          ],
+          [
+            "LOP3",
+            357826560
+          ],
+          [
+            "SEL",
+            211916800
+          ],
+          [
+            "SHF",
+            188549120
+          ]
+        ]
+      },
+      "other": {
+        "samples": 1838,
+        "frac": 0.007841899121946225,
+        "ns": 23212.021400960828,
+        "inst": 839680,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "CALL",
+            819200
+          ],
+          [
+            "P2R",
+            20480
+          ]
+        ]
+      },
+      "global->smem (cp.async)": {
+        "samples": 280,
+        "frac": 0.0011946309870211876,
+        "ns": 3536.1077215827154,
+        "inst": 5099520,
+        "bytes": 2175795200,
+        "edge": "DRAM->SMEM",
+        "top_ops": [
+          [
+            "LDGSTS",
+            5099520
+          ]
+        ]
+      },
+      "cp.async wait": {
+        "samples": 82,
+        "frac": 0.00034985621762763353,
+        "ns": 1035.5744041777953,
+        "inst": 2529280,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "LDGDEPBAR",
+            1699840
+          ],
+          [
+            "DEPBAR",
+            829440
+          ]
+        ]
+      },
+      "barrier": {
+        "samples": 405,
+        "frac": 0.0017279483919413606,
+        "ns": 5114.727240146428,
+        "inst": 1740800,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "BAR",
+            1740800
+          ]
+        ]
+      },
+      "smem->reg (lds)": {
+        "samples": 9648,
+        "frac": 0.04116357058135864,
+        "ns": 121844.16892082157,
+        "inst": 22261760,
+        "bytes": 7284981760,
+        "edge": "SMEM->REG",
+        "top_ops": [
+          [
+            "LDS",
+            22261760
+          ]
+        ]
+      },
+      "local (spill)": {
+        "samples": 225,
+        "frac": 0.0009599713288563115,
+        "ns": 2841.515133414682,
+        "inst": 61440,
+        "bytes": 7864320,
+        "edge": "REG->LOCAL",
+        "top_ops": [
+          [
+            "STL",
+            30720
+          ],
+          [
+            "LDL",
+            30720
+          ]
+        ]
+      },
+      "smem->reg (ldmatrix)": {
+        "samples": 7933,
+        "frac": 0.033846455785853866,
+        "ns": 100185.50912612744,
+        "inst": 1638400,
+        "bytes": 838860800,
+        "edge": "SMEM->REG",
+        "top_ops": [
+          [
+            "LDSM",
+            1638400
+          ]
+        ]
+      },
+      "global->reg (direct)": {
+        "samples": 64,
+        "frac": 0.0002730585113191286,
+        "ns": 808.2531935046206,
+        "inst": 1679360,
+        "bytes": 62914560,
+        "edge": "DRAM->REG",
+        "top_ops": [
+          [
+            "LDG",
+            1679360
+          ]
+        ]
+      },
+      "reg->smem (layout fix)": {
+        "samples": 878,
+        "frac": 0.0037460214521592957,
+        "ns": 11088.223498391515,
+        "inst": 1966080,
+        "bytes": 94371840,
+        "edge": "REG->SMEM",
+        "top_ops": [
+          [
+            "STS",
+            1966080
+          ]
+        ]
+      },
+      "tensor core (hmma)": {
+        "samples": 22217,
+        "frac": 0.09478970228089188,
+        "ns": 280577.51875144,
+        "inst": 52428800,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "HMMA",
+            52428800
+          ]
+        ]
+      },
+      "reg->global (epilogue)": {
+        "samples": 153,
+        "frac": 0.0006527805036222918,
+        "ns": 1932.2302907219837,
+        "inst": 81920,
+        "bytes": 41943040,
+        "edge": "REG->DRAM",
+        "top_ops": [
+          [
+            "STG",
+            81920
+          ]
+        ]
+      }
+    },
+    "global_buckets": {
+      "global->smem (cp.async)@128b": 1740636160,
+      "global->smem (cp.async)@64b": 435159040,
+      "global->reg (direct)@8b": 52428800,
+      "global->reg (direct)@64b": 10485760
+    },
+    "expected_tile_bytes": {
+      "x tile 128x64 fp16": 1677721600,
+      "packed weight 32x128 u8": 419430400,
+      "per-group scale 4x128 fp8": 52428800
+    }
+  },
+  "lut": {
+    "duration_ns": 2089999.9999999998,
+    "total_samples": 167589,
+    "phases": {
+      "control / addressing": {
+        "samples": 28625,
+        "frac": 0.17080476642261724,
+        "ns": 356981.96182327,
+        "inst": 329072640,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "IMAD",
+            234434560
+          ],
+          [
+            "MOV",
+            22968320
+          ],
+          [
+            "ISETP",
+            16056320
+          ],
+          [
+            "IADD3",
+            14049280
+          ]
+        ]
+      },
+      "decode ALU": {
+        "samples": 40163,
+        "frac": 0.23965176712075376,
+        "ns": 500872.1932823753,
+        "inst": 135372800,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "PRMT",
+            40960000
+          ],
+          [
+            "LOP3",
+            38942720
+          ],
+          [
+            "HMUL2",
+            26214400
+          ],
+          [
+            "SHF",
+            16496640
+          ]
+        ]
+      },
+      "other": {
+        "samples": 22,
+        "frac": 0.0001312735322724045,
+        "ns": 274.3616824493254,
+        "inst": 839680,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "CALL",
+            819200
+          ],
+          [
+            "R2UR",
+            10240
+          ],
+          [
+            "P2R",
+            10240
+          ]
+        ]
+      },
+      "global->smem (cp.async)": {
+        "samples": 275,
+        "frac": 0.0016409191534050565,
+        "ns": 3429.5210306165677,
+        "inst": 3399680,
+        "bytes": 1740636160,
+        "edge": "DRAM->SMEM",
+        "top_ops": [
+          [
+            "LDGSTS",
+            3399680
+          ]
+        ]
+      },
+      "cp.async wait": {
+        "samples": 59,
+        "frac": 0.00035205174563963026,
+        "ns": 735.7881483868272,
+        "inst": 1679360,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "LDGDEPBAR",
+            849920
+          ],
+          [
+            "DEPBAR",
+            829440
+          ]
+        ]
+      },
+      "barrier": {
+        "samples": 1296,
+        "frac": 0.007733204446592557,
+        "ns": 16162.397293378443,
+        "inst": 5017600,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "BAR",
+            5017600
+          ]
+        ]
+      },
+      "smem->reg (lds)": {
+        "samples": 39260,
+        "frac": 0.2342635853188455,
+        "ns": 489610.893316387,
+        "inst": 74690560,
+        "bytes": 10640424960,
+        "edge": "SMEM->REG",
+        "top_ops": [
+          [
+            "LDS",
+            74690560
+          ]
+        ]
+      },
+      "global->reg (direct)": {
+        "samples": 12821,
+        "frac": 0.07650263442111356,
+        "ns": 159890.50594012733,
+        "inst": 29532160,
+        "bytes": 2160066560,
+        "edge": "DRAM->REG",
+        "top_ops": [
+          [
+            "LDG",
+            29532160
+          ]
+        ]
+      },
+      "reg->smem (layout fix)": {
+        "samples": 15583,
+        "frac": 0.09298342970003998,
+        "ns": 194335.36807308352,
+        "inst": 28180480,
+        "bytes": 1772093440,
+        "edge": "REG->SMEM",
+        "top_ops": [
+          [
+            "STS",
+            28180480
+          ]
+        ]
+      },
+      "tensor core (hmma)": {
+        "samples": 29332,
+        "frac": 0.17502342039155314,
+        "ns": 365798.948618346,
+        "inst": 52428800,
+        "bytes": 0,
+        "edge": "-",
+        "top_ops": [
+          [
+            "HMMA",
+            52428800
+          ]
+        ]
+      },
+      "reg->global (epilogue)": {
+        "samples": 153,
+        "frac": 0.0009129477471671769,
+        "ns": 1908.0607915793994,
+        "inst": 81920,
+        "bytes": 41943040,
+        "edge": "REG->DRAM",
+        "top_ops": [
+          [
+            "STG",
+            81920
+          ]
+        ]
+      }
+    },
+    "global_buckets": {
+      "global->smem (cp.async)@128b": 1740636160,
+      "global->reg (direct)@64b": 429916160,
+      "global->reg (direct)@16b": 1677721600,
+      "global->reg (direct)@8b": 52428800
+    },
+    "expected_tile_bytes": {
+      "x tile 128x64 fp16": 1677721600,
+      "packed weight 32x128 u8": 419430400,
+      "per-group scale 4x128 fp8": 52428800
+    }
+  }
+}

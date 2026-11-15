@@ -136,13 +136,16 @@ class ModelRunner:
     def allocate_kv_cache(self):
         config = self.config
         hf_config = config.hf_config
+
         free, total = torch.cuda.mem_get_info()
         used = total - free
         peak = torch.cuda.memory_stats()["allocated_bytes.all.peak"]
         current = torch.cuda.memory_stats()["allocated_bytes.all.current"]
+
         num_kv_heads = hf_config.num_key_value_heads // self.world_size
         head_dim = getattr(hf_config, "head_dim", hf_config.hidden_size // hf_config.num_attention_heads)
         num_layers = hf_config.num_hidden_layers
+
         # KV quant: single uniform dtype (Step-0 decision — no mixed bf16-draft/quant-target pool).
         fmt = config.kv_quant_target
         assert config.kv_quant_draft in ("", fmt), "mixed-pool KV quant unsupported; use uniform (draft==target)"
@@ -156,9 +159,14 @@ class ModelRunner:
                 return hd // 2, hd // 16           # 2 codes/byte, per-16-block scale
             return hd, 0
 
+        # the fp4 per-16-block scale is stored as e4m3 (sm_89+): a quarter of the KV bytes for ~6% scale
+        # rounding, which the store kernel folds in before encoding. paged_attn switches on this dtype.
+        scale_dtype = torch.float8_e4m3fn if fmt == "fp4" else torch.float32
+
         def block_bytes(n_layers, kvh, hd):
             chd, shd = dims(hd)
-            return 2 * n_layers * self.block_size * kvh * (chd * cache_dtype.itemsize + shd * 4)
+            return 2 * n_layers * self.block_size * kvh * (chd * cache_dtype.itemsize
+                                                           + shd * scale_dtype.itemsize)
 
         # target pool + (if eagle3) a SEPARATE draft pool: the draft head can have a different head_dim
         # (Qwen3-32B target head_dim 128 vs AngelSlim eagle3 head 80), so it can't share the target pool.
@@ -185,8 +193,9 @@ class ModelRunner:
 
         def make_pool(n_layers, kvh, hd):
             chd, shd = dims(hd)
+            # cache [2, L, num_blocks, BS, KVH, d]
             cache = torch.empty(2, n_layers, nb, self.block_size, kvh, chd, dtype=cache_dtype)
-            scale = (torch.empty(2, n_layers, nb, self.block_size, kvh, shd, dtype=torch.float32) if fmt else None)
+            scale = (torch.empty(2, n_layers, nb, self.block_size, kvh, shd, dtype=scale_dtype) if fmt else None)
             return cache, scale
 
         self.kv_cache, self.kv_scale = make_pool(num_layers, num_kv_heads, head_dim)
@@ -198,6 +207,7 @@ class ModelRunner:
             module.k_cache = cache[0, layer_id]
             module.v_cache = cache[1, layer_id]
             module.kv_quant_fmt = fmt
+            module.paged_attn_impl = self.config.paged_attn_impl
             if fmt:
                 # fp8 scale is per-(token,head); squeeze the trailing dim so the kernel indexes [.., KVH]
                 sq = (lambda t: t.squeeze(-1)) if fmt == "fp8" else (lambda t: t)
@@ -252,14 +262,22 @@ class ModelRunner:
                 else:
                     slot_end = seq.block_table[i] * self.block_size + end - i * self.block_size
                 slot_mapping.extend(range(slot_start, slot_end))
+        attn_rows = 1
         if cu_seqlens_k[-1] > cu_seqlens_q[-1]:    # prefix cache
             block_tables = self.prepare_block_tables(seqs)
+        if self.config.paged_attn_impl == "triton" and self.config.kv_quant_target and seqs[0].block_table:
+            # fresh prefill also reads the paged cache; largest rows (<= 8) dividing every seq's q length,
+            # so no program's row group straddles two seqs
+            block_tables = self.prepare_block_tables(seqs)
+            seqlens_q = [b - a for a, b in zip(cu_seqlens_q, cu_seqlens_q[1:])]
+            attn_rows = next(r for r in (8, 4, 2, 1) if all(n % r == 0 for n in seqlens_q))
         input_ids = torch.tensor(input_ids, dtype=torch.int64, pin_memory=True).cuda(non_blocking=True)
         positions = torch.tensor(positions, dtype=torch.int64, pin_memory=True).cuda(non_blocking=True)
         cu_seqlens_q = torch.tensor(cu_seqlens_q, dtype=torch.int32, pin_memory=True).cuda(non_blocking=True)
         cu_seqlens_k = torch.tensor(cu_seqlens_k, dtype=torch.int32, pin_memory=True).cuda(non_blocking=True)
         slot_mapping = torch.tensor(slot_mapping, dtype=torch.int32, pin_memory=True).cuda(non_blocking=True)
-        set_context(True, cu_seqlens_q, cu_seqlens_k, max_seqlen_q, max_seqlen_k, slot_mapping, None, block_tables)
+        set_context(True, cu_seqlens_q, cu_seqlens_k, max_seqlen_q, max_seqlen_k, slot_mapping, None, block_tables,
+                    attn_rows=attn_rows)
         return input_ids, positions
 
     def prepare_decode(self, seqs: list[Sequence]):

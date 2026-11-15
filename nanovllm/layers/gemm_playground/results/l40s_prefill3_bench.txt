@@ -1,0 +1,21 @@
+{
+  "gpu": "NVIDIA L40S",
+  "cap": "sm_89",
+  "K": 5120,
+  "N": 10240,
+  "group": 16,
+  "split_k": 1
+}
+
+=== correctness ===
+  M=  512  lut_cu=1.759e-04  nosplit_cu=1.759e-04  triton_nosplitk=1.430e-03
+  M= 2048  lut_cu=1.760e-04  nosplit_cu=1.760e-04  triton_nosplitk=1.430e-03
+
+=== prefill timing (median ms) ===
+     M     lut_cu   arith_cu     triton  arith/lut  triton/lut
+   512     3.1119     3.3111     0.9093      0.94x       3.42x
+            17.3T      16.2T      59.0T
+  2048    10.2753    10.9056     3.0991      0.94x       3.32x
+            20.9T      19.7T      69.3T
+
+wrote /home/hice1/yfeng435/scratch/naive_bench/out_p3/results.json

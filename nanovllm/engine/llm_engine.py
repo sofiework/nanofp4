@@ -52,6 +52,7 @@ class LLMEngine:
         seqs, is_prefill = self.scheduler.schedule()
         num_tokens = sum(seq.num_scheduled_tokens for seq in seqs) if is_prefill else -len(seqs)
         eagle3 = self.scheduler.k and self.config.spec_method == "eagle3"
+        
         if self.scheduler.k and not is_prefill:
             # speculative decode: propose drafts, verify them, accept/reject
             if self.config.spec_method == "ngram":

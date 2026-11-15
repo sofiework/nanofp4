@@ -1,0 +1,37 @@
+{
+  "gpu": "NVIDIA H200",
+  "cap": "sm_90",
+  "torch": "2.9.0a0+145a3a7bda.nv25.10",
+  "triton": "3.4.0",
+  "K": 5120,
+  "N": 10240,
+  "group": 16,
+  "x_dtype": "float16",
+  "gemv_max_m": 64,
+  "split_k": 8,
+  "scale_dtype": "fp8"
+}
+
+=== correctness (vs fp32 dequant reference) ===
+     M  split_k  arith relerr    lut relerr  lut vs arith
+     1        8     1.737e-04     1.737e-04         exact
+    64        8     1.760e-04     1.760e-04         exact
+  2048        1     1.760e-04     1.760e-04         exact
+
+=== timing (median and min of 30, 10 warmup) ===
+     M  sk   arith ms     lut ms  lut/arith  arith TF    lut TF  arith GB/s    lut GB/s min arith   min lut     min r
+     1   8     0.1095     0.0865      0.79x       1.0       1.2       270.1       341.7    0.1091    0.0842     0.77x
+     8   8     0.1102     0.0864      0.78x       7.6       9.7       270.2       344.8    0.1097    0.0825     0.75x
+    64   8     0.3967     0.2406      0.61x      16.9      27.9        79.4       130.9    0.3960    0.2396     0.61x
+   128   1     0.1968     0.1278      0.65x      68.2     105.0       170.1       261.9    0.1959    0.1270     0.65x
+   512   1     0.5854     0.3934      0.67x      91.7     136.5        77.3       115.0    0.5822    0.3869     0.66x
+  2048   1     1.9494     1.2728      0.65x     110.2     168.7        47.4        72.6    1.9132    1.2694     0.66x
+
+=== compiled kernel resources (ptxas, per specialization) ===
+ tile BMxBNxBK  sk  decode  warps  regs  spills   smem B
+    128x128x64   1   arith      8   217       0    94208
+    128x128x64   1     lut      8   136       0    81920
+      16x64x64   8   arith      4    96       0     8512
+      16x64x64   8     lut      4   122       0     8320
+
+wrote /home/hice1/yfeng435/scratch/nvfp4_abl/out_h200b/results.json

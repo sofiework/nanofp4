@@ -1,0 +1,53 @@
+
+================ arith   kernel 2960.0 us   234382 PC samples ================
+phase                      edge                ns  % time  instructions    bytes moved
+--------------------------------------------------------------------------------------------
+global->smem (cp.async)    DRAM->SMEM        3536    0.1%     5,099,520     2,175.8 MB
+cp.async wait              -                 1036    0.0%     2,529,280               
+smem->reg (ldmatrix)       SMEM->REG       100186    3.4%     1,638,400       838.9 MB
+smem->reg (lds)            SMEM->REG       121844    4.1%    22,261,760     7,285.0 MB
+global->reg (direct)       DRAM->REG          808    0.0%     1,679,360        62.9 MB
+decode ALU                 -              1957589   66.1% 1,417,912,320               
+reg->smem (layout fix)     REG->SMEM        11088    0.4%     1,966,080        94.4 MB
+local (spill)              REG->LOCAL        2842    0.1%        61,440         7.9 MB
+tensor core (hmma)         -               280578    9.5%    52,428,800               
+barrier                    -                 5115    0.2%     1,740,800               
+control / addressing       -               450235   15.2%   433,336,320               
+reg->global (epilogue)     REG->DRAM         1932    0.1%        81,920        41.9 MB
+other                      -                23212    0.8%       839,680               
+--------------------------------------------------------------------------------------------
+TOTAL                                     2960000  100.0%
+
+  global-side transfers, identified by byte total:
+  instruction group                         bytes  best match (within 10%)
+  global->smem (cp.async) @128b          1,740.6M  x tile 128x64 fp16 (expect 1,677.7M)
+  global->smem (cp.async) @64b             435.2M  packed weight 32x128 u8 (expect 419.4M)
+  global->reg (direct) @8b                  52.4M  per-group scale 4x128 fp8 (expect 52.4M)
+  global->reg (direct) @64b                 10.5M  -- no tile matches --
+
+================ lut   kernel 2090.0 us   167589 PC samples ================
+phase                      edge                ns  % time  instructions    bytes moved
+--------------------------------------------------------------------------------------------
+global->smem (cp.async)    DRAM->SMEM        3430    0.2%     3,399,680     1,740.6 MB
+cp.async wait              -                  736    0.0%     1,679,360               
+smem->reg (lds)            SMEM->REG       489611   23.4%    74,690,560    10,640.4 MB
+global->reg (direct)       DRAM->REG       159891    7.7%    29,532,160     2,160.1 MB
+decode ALU                 -               500872   24.0%   135,372,800               
+reg->smem (layout fix)     REG->SMEM       194335    9.3%    28,180,480     1,772.1 MB
+tensor core (hmma)         -               365799   17.5%    52,428,800               
+barrier                    -                16162    0.8%     5,017,600               
+control / addressing       -               356982   17.1%   329,072,640               
+reg->global (epilogue)     REG->DRAM         1908    0.1%        81,920        41.9 MB
+other                      -                  274    0.0%       839,680               
+--------------------------------------------------------------------------------------------
+TOTAL                                     2090000  100.0%
+
+  global-side transfers, identified by byte total:
+  instruction group                         bytes  best match (within 10%)
+  global->smem (cp.async) @128b          1,740.6M  x tile 128x64 fp16 (expect 1,677.7M)
+  global->reg (direct) @16b              1,677.7M  LUT gather, 32 B table (64x128 decoded elems x 2 B)
+  global->reg (direct) @64b                429.9M  packed weight 32x128 u8 (expect 419.4M)
+  global->reg (direct) @8b                  52.4M  per-group scale 4x128 fp8 (expect 52.4M)
+
+reference tile bytes per CTA per iteration: x=16384  packed_w=4096  scale=512
+wrote phases_m2048.json

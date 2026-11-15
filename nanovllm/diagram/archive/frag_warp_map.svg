@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1060" viewBox="0 0 1680 1060">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#3d6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#d9534f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#4f9d69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1680" height="1060" fill="#ffffff"/>
+<text x="60" y="92" font-size="40" fill="#2b2b2b" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">fragment &#8594; warp map</text>
+<text x="60" y="176" font-size="26" fill="#2b2b2b" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t  = warpid + f * NW</text>
+<text x="60" y="214" font-size="26" fill="#2b2b2b" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm = t / (BN / 16)</text>
+<text x="60" y="252" font-size="26" fill="#2b2b2b" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tn = t % (BN / 16)</text>
+<text x="60" y="320" font-size="22" fill="#8a8a8a" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">BM = BN = 128, NW = 8</text>
+<text x="60" y="354" font-size="22" fill="#8a8a8a" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">FR = (BM/16)*(BN/16)/NW = 8</text>
+<text x="60" y="388" font-size="22" fill="#8a8a8a" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">&#8594; 8 x 8 grid of 16x16 frags</text>
+<path d="M52,430 L502,430 L502,534 L52,534 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M52.7,428.1 Q276.2,428.5 502.2,429.4 M500.0,429.7 Q500.1,482.0 500.1,532.2 M500.3,532.8 Q276.7,535.4 52.6,536.0 M54.1,532.0 Q52.3,481.5 53.6,429.1" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="72" y="468" font-size="24" fill="#4f9d69" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">warp w owns column tn = w</text>
+<text x="72" y="506" font-size="24" fill="#4f9d69" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f walks down it, tm = f</text>
+<path d="M52,572 L502,572 L502,756 L52,756 Z" fill="#fcd5d5" stroke="none"/>
+<path d="M51.2,573.4 Q275.4,570.3 500.6,572.4 M502.2,570.1 Q502.6,663.4 500.1,754.7 M501.2,756.4 Q277.8,755.7 51.8,755.1 M50.9,756.3 Q53.3,664.9 52.1,573.7" fill="none" stroke="#d9534f" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="72" y="612" font-size="24" fill="#d9534f" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">warpid = 3, f = 2</text>
+<text x="72" y="650" font-size="24" fill="#d9534f" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t  = 3 + 2 * 8 = 19</text>
+<text x="72" y="688" font-size="24" fill="#d9534f" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm = 19 / 8 = 2</text>
+<text x="72" y="726" font-size="24" fill="#d9534f" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tn = 19 % 8 = 3</text>
+<path d="M684,204 L1356,204 L1356,876 L684,876 Z" fill="none" stroke="#a8c8e8" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+<text x="684" y="164" font-size="24" fill="#3d6fb5" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tn &#8594;</text>
+<text x="740.0" y="196" font-size="24" fill="#3d6fb5" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">w0</text>
+<text x="820.0" y="196" font-size="24" fill="#3d6fb5" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">w1</text>
+<text x="900.0" y="196" font-size="24" fill="#3d6fb5" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">w2</text>
+<text x="980.0" y="196" font-size="24" fill="#3d6fb5" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">w3</text>
+<text x="1060.0" y="196" font-size="24" fill="#3d6fb5" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">w4</text>
+<text x="1140.0" y="196" font-size="24" fill="#3d6fb5" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">w5</text>
+<text x="1220.0" y="196" font-size="24" fill="#3d6fb5" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">w6</text>
+<text x="1300.0" y="196" font-size="24" fill="#3d6fb5" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">w7</text>
+<text x="670" y="268.0" font-size="22" fill="#3d6fb5" text-anchor="end" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm=0</text>
+<text x="670" y="348.0" font-size="22" fill="#3d6fb5" text-anchor="end" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm=1</text>
+<text x="670" y="428.0" font-size="22" fill="#3d6fb5" text-anchor="end" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm=2</text>
+<text x="670" y="508.0" font-size="22" fill="#3d6fb5" text-anchor="end" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm=3</text>
+<text x="670" y="588.0" font-size="22" fill="#3d6fb5" text-anchor="end" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm=4</text>
+<text x="670" y="668.0" font-size="22" fill="#3d6fb5" text-anchor="end" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm=5</text>
+<text x="670" y="748.0" font-size="22" fill="#3d6fb5" text-anchor="end" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm=6</text>
+<text x="670" y="828.0" font-size="22" fill="#3d6fb5" text-anchor="end" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">tm=7</text>
+<path d="M700,220 L780,220 L780,300 L700,300 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M701.7,218.6 Q740.8,219.2 779.7,220.9 M778.3,220.6 Q778.7,260.0 781.0,300.3 M780.7,300.3 Q741.4,299.3 700.3,299.8 M699.9,300.6 Q701.2,261.6 698.4,220.7" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="740.0" y="254" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=0</text>
+<text x="740.0" y="282" font-size="20" fill="#4f9d69" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=0</text>
+<path d="M781.2,219.2 Q820.5,221.8 859.6,220.6 M858.8,218.6 Q858.3,259.9 858.4,301.0 M859.6,301.3 Q818.7,299.1 778.5,299.8 M781.1,301.3 Q780.2,261.4 779.2,219.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="820.0" y="254" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=1</text>
+<path d="M861.6,218.7 Q899.5,221.4 938.8,219.0 M940.3,219.1 Q939.0,259.9 938.2,299.7 M941.6,300.7 Q899.5,300.2 860.1,300.4 M861.4,301.0 Q860.6,258.4 861.3,221.1" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="900.0" y="254" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=2</text>
+<path d="M938.6,220.5 Q979.6,219.6 1018.4,218.4 M1019.4,218.4 Q1019.0,258.8 1018.2,298.7 M1018.3,301.3 Q978.6,299.5 940.4,298.7 M939.5,298.6 Q939.1,259.5 941.3,221.8" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="980.0" y="254" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=3</text>
+<path d="M1018.5,218.6 Q1059.9,219.9 1099.4,219.2 M1098.3,221.6 Q1101.2,258.8 1100.1,298.7 M1100.1,301.7 Q1060.2,298.3 1021.3,300.7 M1018.8,301.0 Q1019.1,259.5 1020.1,221.0" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1060.0" y="254" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=4</text>
+<path d="M1101.1,221.7 Q1139.4,219.0 1181.3,221.1 M1179.0,220.1 Q1181.1,260.9 1179.5,298.3 M1179.1,300.7 Q1138.3,299.2 1101.6,299.8 M1101.6,299.5 Q1101.6,261.8 1099.0,219.0" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1140.0" y="254" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=5</text>
+<path d="M1180.4,221.4 Q1218.9,218.9 1261.2,219.9 M1258.5,220.6 Q1260.6,261.1 1261.5,301.0 M1258.8,301.0 Q1220.9,299.9 1179.4,301.1 M1179.6,301.6 Q1181.7,259.6 1180.8,218.8" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1220.0" y="254" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=6</text>
+<path d="M1261.5,221.1 Q1298.7,218.7 1338.7,221.2 M1339.5,220.2 Q1341.7,260.6 1338.7,298.3 M1340.1,301.6 Q1301.7,300.5 1259.8,301.3 M1259.1,299.3 Q1261.2,259.0 1259.1,220.3" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1300.0" y="254" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=7</text>
+<path d="M700,300 L780,300 L780,380 L700,380 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M698.7,301.5 Q739.1,299.7 779.5,299.8 M779.7,301.5 Q780.3,341.5 780.0,380.1 M779.8,378.9 Q740.1,378.3 698.2,381.1 M700.8,380.2 Q698.8,339.9 699.4,300.1" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="740.0" y="334" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=8</text>
+<text x="740.0" y="362" font-size="20" fill="#4f9d69" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=1</text>
+<path d="M778.6,300.2 Q820.2,301.0 859.1,299.2 M860.2,300.9 Q861.0,340.0 861.5,379.8 M860.0,380.7 Q820.4,380.0 779.8,380.1 M780.7,381.4 Q779.9,341.6 781.6,299.1" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="820.0" y="334" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=9</text>
+<path d="M861.2,298.7 Q900.2,301.6 938.6,299.8 M938.5,300.6 Q938.5,339.1 941.0,381.4 M940.6,378.7 Q898.8,380.8 861.4,381.7 M859.6,380.0 Q859.0,341.6 861.8,301.2" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="900.0" y="334" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=10</text>
+<path d="M940.1,299.4 Q978.8,299.8 1018.9,299.3 M1020.2,299.8 Q1020.8,338.3 1018.3,379.4 M1018.4,381.7 Q980.4,380.0 941.0,381.7 M938.3,381.0 Q938.6,339.2 939.2,298.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="980.0" y="334" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=11</text>
+<path d="M1021.1,299.1 Q1059.7,301.5 1098.7,301.5 M1098.5,298.4 Q1100.3,340.7 1100.7,379.7 M1100.5,381.1 Q1058.5,381.6 1018.5,381.3 M1019.8,379.4 Q1018.4,341.3 1020.2,301.5" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1060.0" y="334" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=12</text>
+<path d="M1100.1,299.1 Q1139.2,298.7 1178.6,298.8 M1179.3,299.3 Q1178.4,338.9 1180.9,379.2 M1179.4,378.3 Q1140.0,378.8 1099.1,378.3 M1098.9,379.9 Q1100.8,340.2 1101.6,298.6" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1140.0" y="334" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=13</text>
+<path d="M1180.0,301.2 Q1221.1,299.8 1259.6,300.0 M1259.4,301.2 Q1260.7,341.7 1260.7,380.5 M1258.4,378.7 Q1219.7,379.5 1178.5,380.9 M1178.5,381.2 Q1179.1,338.8 1181.3,300.6" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1220.0" y="334" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=14</text>
+<path d="M1259.3,299.9 Q1299.2,299.1 1338.8,299.8 M1341.7,300.2 Q1339.1,341.7 1339.1,381.7 M1338.2,379.6 Q1299.3,379.5 1259.9,380.0 M1258.2,379.2 Q1258.9,340.0 1258.5,299.6" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1300.0" y="334" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=15</text>
+<path d="M700,380 L780,380 L780,460 L700,460 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M699.3,379.0 Q738.4,378.3 780.3,380.1 M780.8,381.4 Q780.9,420.6 779.6,459.4 M780.8,460.5 Q741.7,458.7 698.4,461.2 M700.8,461.1 Q701.4,420.5 698.7,380.1" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="740.0" y="414" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=16</text>
+<text x="740.0" y="442" font-size="20" fill="#4f9d69" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=2</text>
+<path d="M781.1,381.2 Q820.0,381.2 860.3,381.4 M859.0,378.3 Q860.7,420.7 858.7,459.5 M860.2,460.5 Q818.6,461.2 780.5,460.7 M781.1,460.9 Q780.0,418.2 780.0,380.1" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="820.0" y="414" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=17</text>
+<path d="M860.9,379.1 Q900.6,378.4 938.5,379.2 M940.9,381.7 Q940.8,418.9 940.0,459.6 M941.0,460.4 Q899.9,460.7 860.5,458.5 M860.9,459.3 Q858.7,419.1 860.2,378.2" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="900.0" y="414" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=18</text>
+<path d="M940,380 L1020,380 L1020,460 L940,460 Z" fill="#fcd5d5" stroke="none"/>
+<path d="M940.6,380.7 Q978.4,379.2 1020.6,379.2 M1019.9,378.6 Q1020.1,419.9 1021.4,458.9 M1018.3,459.9 Q981.7,461.6 941.2,461.7 M939.0,461.6 Q939.8,419.2 939.0,380.3" fill="none" stroke="#d9534f" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+<text x="980.0" y="414" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=19</text>
+<text x="980.0" y="442" font-size="20" fill="#d9534f" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=2</text>
+<path d="M1021.6,378.7 Q1058.7,380.1 1101.2,380.0 M1099.0,381.4 Q1101.4,420.7 1100.0,458.3 M1099.8,459.3 Q1058.2,460.0 1018.7,459.4 M1018.2,460.9 Q1019.3,421.2 1021.2,378.6" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1060.0" y="414" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=20</text>
+<path d="M1101.4,379.2 Q1141.5,380.8 1179.5,379.6 M1179.5,379.7 Q1181.8,420.3 1179.2,458.4 M1179.2,461.6 Q1138.6,461.2 1099.1,459.2 M1099.5,461.6 Q1100.0,418.9 1101.4,381.1" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1140.0" y="414" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=21</text>
+<path d="M1181.6,380.2 Q1220.5,381.5 1260.8,378.4 M1260.9,380.5 Q1260.8,419.8 1259.2,458.4 M1259.9,459.4 Q1221.5,458.7 1179.3,460.9 M1180.6,459.3 Q1181.7,419.1 1180.2,379.6" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1220.0" y="414" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=22</text>
+<path d="M1258.9,381.5 Q1298.8,378.8 1340.0,379.0 M1339.8,378.7 Q1341.5,421.8 1338.9,458.5 M1339.1,459.1 Q1299.4,458.5 1260.3,461.4 M1259.7,460.1 Q1260.9,419.7 1259.6,379.4" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1300.0" y="414" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=23</text>
+<path d="M700,460 L780,460 L780,540 L700,540 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M701.7,458.7 Q738.4,459.2 780.0,460.5 M779.2,459.1 Q781.3,499.0 779.6,539.8 M781.3,538.3 Q741.6,541.3 698.3,540.8 M700.3,538.2 Q701.4,499.9 699.6,461.5" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="740.0" y="494" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=24</text>
+<text x="740.0" y="522" font-size="20" fill="#4f9d69" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=3</text>
+<path d="M781.7,459.1 Q821.2,461.3 858.6,458.8 M861.6,460.8 Q860.1,500.7 860.5,541.0 M858.3,541.0 Q819.8,540.2 779.0,541.5 M778.7,539.1 Q780.5,499.3 780.5,460.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="820.0" y="494" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=25</text>
+<path d="M860.1,460.3 Q898.6,458.5 939.6,459.0 M939.3,459.9 Q940.4,498.2 941.7,540.5 M939.0,539.1 Q901.4,539.9 861.7,540.7 M860.0,540.6 Q859.3,498.3 859.7,459.1" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="900.0" y="494" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=26</text>
+<path d="M939.0,458.3 Q980.6,461.5 1019.4,459.7 M1021.1,460.9 Q1020.7,498.9 1020.0,538.9 M1021.2,539.0 Q981.7,539.3 939.0,540.9 M940.0,538.9 Q939.3,501.6 939.0,459.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="980.0" y="494" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=27</text>
+<path d="M1018.7,459.6 Q1060.6,461.6 1099.0,461.7 M1098.4,459.6 Q1098.7,498.4 1101.4,541.4 M1101.6,539.4 Q1060.8,541.8 1018.9,541.6 M1020.6,539.6 Q1020.9,498.3 1019.5,459.4" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1060.0" y="494" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=28</text>
+<path d="M1099.2,459.5 Q1138.8,458.2 1181.6,458.6 M1179.5,461.2 Q1181.7,498.9 1181.2,539.8 M1179.5,541.5 Q1138.4,539.9 1098.9,539.5 M1099.7,541.1 Q1101.4,498.3 1101.0,458.3" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1140.0" y="494" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=29</text>
+<path d="M1181.5,459.1 Q1218.3,458.4 1260.9,461.4 M1261.6,460.4 Q1259.4,499.2 1259.1,540.8 M1258.2,540.9 Q1219.3,539.2 1181.5,540.5 M1179.0,539.9 Q1181.6,498.3 1181.6,461.6" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1220.0" y="494" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=30</text>
+<path d="M1259.7,460.0 Q1299.6,459.1 1341.5,458.9 M1341.2,461.0 Q1341.1,500.9 1340.4,539.4 M1341.0,538.5 Q1299.4,539.5 1258.9,540.9 M1258.3,540.2 Q1259.1,498.4 1259.4,461.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1300.0" y="494" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=31</text>
+<path d="M700,540 L780,540 L780,620 L700,620 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M699.2,538.5 Q741.4,541.8 778.5,540.0 M779.0,539.7 Q780.8,579.8 780.4,620.6 M780.6,618.6 Q740.9,621.2 701.2,619.3 M700.9,618.9 Q700.2,579.5 699.1,539.1" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="740.0" y="574" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=32</text>
+<text x="740.0" y="602" font-size="20" fill="#4f9d69" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=4</text>
+<path d="M780.3,539.4 Q818.8,541.4 859.6,541.8 M861.1,540.6 Q860.0,579.0 861.8,618.6 M861.2,621.5 Q819.9,621.1 778.3,619.3 M781.7,620.3 Q778.6,578.9 781.5,539.5" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="820.0" y="574" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=33</text>
+<path d="M859.1,541.0 Q901.3,539.8 941.6,538.6 M939.0,539.5 Q940.3,580.4 938.7,618.9 M940.5,618.9 Q899.1,620.4 858.2,619.4 M859.3,618.9 Q860.6,578.9 861.1,540.2" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="900.0" y="574" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=34</text>
+<path d="M939.6,540.2 Q978.4,538.6 1020.5,538.5 M1019.7,539.2 Q1018.8,580.7 1019.3,621.6 M1019.5,619.7 Q979.3,620.2 941.3,621.8 M940.8,618.9 Q939.5,578.9 938.2,541.4" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="980.0" y="574" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=35</text>
+<path d="M1019.7,541.4 Q1059.7,541.2 1099.9,538.8 M1100.5,541.5 Q1098.3,580.2 1098.5,620.4 M1098.7,619.2 Q1059.5,620.0 1020.1,621.5 M1021.1,621.7 Q1018.6,580.0 1018.9,538.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1060.0" y="574" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=36</text>
+<path d="M1099.9,538.4 Q1141.6,541.7 1181.5,539.6 M1181.2,538.8 Q1181.5,580.4 1181.0,619.0 M1181.2,618.9 Q1139.7,621.2 1099.0,619.6 M1098.6,619.1 Q1100.1,579.6 1100.8,541.4" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1140.0" y="574" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=37</text>
+<path d="M1180.9,538.3 Q1218.3,540.2 1261.2,538.6 M1260.5,539.3 Q1260.4,580.2 1259.7,620.3 M1259.8,619.8 Q1219.7,620.6 1178.3,620.4 M1180.9,621.0 Q1180.0,579.0 1179.8,538.8" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1220.0" y="574" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=38</text>
+<path d="M1258.7,539.8 Q1299.9,538.6 1338.5,539.8 M1340.5,538.5 Q1340.0,578.3 1340.8,621.0 M1340.0,619.6 Q1300.0,618.4 1261.6,618.7 M1260.8,621.1 Q1261.3,581.8 1258.9,541.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1300.0" y="574" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=39</text>
+<path d="M700,620 L780,620 L780,700 L700,700 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M701.5,618.8 Q740.0,621.6 781.0,621.6 M780.9,618.8 Q778.4,659.5 781.4,699.2 M780.0,701.5 Q741.1,698.7 698.9,699.1 M698.3,698.9 Q700.0,659.3 698.8,621.6" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="740.0" y="654" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=40</text>
+<text x="740.0" y="682" font-size="20" fill="#4f9d69" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=5</text>
+<path d="M778.8,621.0 Q820.6,621.4 858.6,620.1 M861.3,620.2 Q860.5,659.5 860.3,701.4 M860.5,699.6 Q818.6,701.8 781.1,699.2 M779.5,701.0 Q781.8,660.3 779.8,618.8" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="820.0" y="654" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=41</text>
+<path d="M861.2,619.1 Q900.9,618.4 940.5,621.7 M939.3,618.2 Q940.3,660.6 938.3,698.7 M940.0,701.4 Q900.4,699.8 858.7,699.0 M858.2,699.5 Q860.6,658.3 858.6,619.5" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="900.0" y="654" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=42</text>
+<path d="M940.3,618.9 Q979.0,620.3 1020.4,619.9 M1019.1,618.7 Q1018.7,661.6 1018.5,700.5 M1019.6,699.2 Q981.3,701.0 938.2,700.5 M940.5,699.8 Q940.2,659.5 941.6,620.8" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="980.0" y="654" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=43</text>
+<path d="M1018.4,620.1 Q1059.1,621.5 1099.7,619.1 M1098.2,620.2 Q1098.4,661.0 1101.6,698.7 M1100.0,700.5 Q1058.9,700.4 1021.1,698.8 M1018.4,701.4 Q1019.3,659.3 1021.0,620.8" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1060.0" y="654" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=44</text>
+<path d="M1100.9,619.9 Q1138.2,621.2 1180.9,619.8 M1179.0,618.3 Q1179.0,658.6 1179.4,700.9 M1180.8,699.2 Q1140.7,701.2 1100.2,699.8 M1099.2,700.5 Q1101.0,660.1 1101.7,619.0" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1140.0" y="654" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=45</text>
+<path d="M1179.1,619.0 Q1221.4,618.3 1260.9,621.6 M1261.4,619.4 Q1260.9,659.4 1259.1,701.5 M1260.6,701.7 Q1220.5,700.7 1179.9,701.2 M1179.8,700.8 Q1180.7,661.3 1180.3,619.3" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1220.0" y="654" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=46</text>
+<path d="M1258.5,621.5 Q1299.0,620.4 1338.7,618.3 M1339.4,618.7 Q1338.6,661.5 1338.3,698.3 M1340.7,700.9 Q1300.7,700.5 1258.4,700.3 M1261.2,701.4 Q1259.5,661.1 1258.4,621.3" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1300.0" y="654" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=47</text>
+<path d="M700,700 L780,700 L780,780 L700,780 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M698.6,698.9 Q741.5,701.6 778.6,698.3 M780.5,701.2 Q781.3,741.1 780.5,779.2 M780.9,778.9 Q738.6,778.6 699.3,779.7 M699.2,780.8 Q698.3,739.1 699.5,699.4" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="740.0" y="734" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=48</text>
+<text x="740.0" y="762" font-size="20" fill="#4f9d69" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=6</text>
+<path d="M781.3,700.4 Q821.7,700.0 858.3,699.7 M859.4,700.7 Q859.8,741.0 860.1,779.0 M861.2,778.8 Q821.3,778.5 778.2,778.9 M778.2,780.0 Q780.9,741.7 780.0,701.1" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="820.0" y="734" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=49</text>
+<path d="M859.4,701.2 Q898.9,700.0 939.1,701.6 M940.7,700.0 Q939.2,739.0 938.6,780.5 M940.7,781.0 Q898.5,781.0 860.5,779.5 M861.4,778.5 Q859.6,739.6 861.4,698.3" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="900.0" y="734" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=50</text>
+<path d="M941.4,700.0 Q978.9,699.1 1019.6,701.4 M1020.1,700.9 Q1019.0,739.9 1020.9,780.5 M1018.8,781.2 Q979.5,779.4 940.6,780.9 M941.0,780.3 Q938.8,739.8 938.7,699.9" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="980.0" y="734" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=51</text>
+<path d="M1018.9,699.3 Q1061.4,699.1 1100.7,701.2 M1099.1,699.4 Q1098.8,738.8 1100.1,778.8 M1101.7,780.8 Q1059.4,778.9 1018.6,781.7 M1021.7,781.1 Q1018.6,739.6 1020.8,699.8" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1060.0" y="734" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=52</text>
+<path d="M1098.6,698.9 Q1138.9,700.5 1179.6,698.3 M1180.7,700.0 Q1179.6,741.0 1180.5,779.9 M1179.7,780.9 Q1138.7,780.4 1101.5,779.7 M1099.7,779.0 Q1100.3,740.9 1100.8,701.4" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1140.0" y="734" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=53</text>
+<path d="M1181.3,700.6 Q1221.0,700.7 1260.5,699.8 M1258.6,699.7 Q1259.3,740.5 1261.0,780.8 M1259.7,779.8 Q1220.5,779.1 1180.4,779.7 M1178.9,780.6 Q1180.6,741.5 1181.0,699.6" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1220.0" y="734" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=54</text>
+<path d="M1258.3,700.2 Q1300.0,701.7 1338.8,701.0 M1338.6,700.3 Q1341.6,740.1 1340.1,780.8 M1341.2,780.1 Q1300.0,780.5 1259.7,781.6 M1259.6,780.9 Q1259.0,740.7 1258.6,701.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1300.0" y="734" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=55</text>
+<path d="M700,780 L780,780 L780,860 L700,860 Z" fill="#c8ecd4" stroke="none"/>
+<path d="M699.2,779.6 Q739.5,778.4 778.2,779.7 M779.5,779.2 Q779.7,820.7 779.0,860.9 M779.0,861.1 Q741.6,860.1 699.6,859.0 M701.1,860.5 Q698.7,821.0 699.9,780.2" fill="none" stroke="#4f9d69" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<text x="740.0" y="814" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=56</text>
+<text x="740.0" y="842" font-size="20" fill="#4f9d69" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">f=7</text>
+<path d="M779.5,780.5 Q819.0,781.7 861.1,781.1 M860.2,778.7 Q859.9,819.3 861.2,859.5 M859.6,859.1 Q821.3,859.2 779.7,858.9 M779.2,859.1 Q778.2,820.8 779.3,779.9" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="820.0" y="814" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=57</text>
+<path d="M860.6,779.5 Q899.7,780.5 941.5,781.3 M941.5,781.0 Q938.4,821.2 938.7,861.2 M938.2,861.6 Q900.5,858.3 860.6,859.1 M859.0,861.0 Q858.6,818.7 859.4,778.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="900.0" y="814" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=58</text>
+<path d="M938.8,781.4 Q981.5,781.1 1020.4,781.0 M1021.0,781.2 Q1020.6,821.4 1018.9,860.7 M1019.8,861.4 Q980.1,860.9 940.2,859.2 M940.0,858.4 Q939.0,818.7 939.9,778.7" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="980.0" y="814" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=59</text>
+<path d="M1020.1,781.3 Q1060.0,780.0 1098.2,781.2 M1100.6,781.2 Q1099.9,820.2 1099.5,859.7 M1100.5,860.5 Q1061.7,858.5 1018.3,860.4 M1019.4,861.7 Q1020.7,821.6 1020.0,779.9" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1060.0" y="814" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=60</text>
+<path d="M1100.8,780.5 Q1141.4,778.3 1179.4,781.3 M1180.1,781.0 Q1179.5,819.9 1179.0,859.8 M1181.2,859.3 Q1139.7,860.2 1101.2,859.7 M1100.0,861.7 Q1100.0,819.2 1100.6,781.1" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1140.0" y="814" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=61</text>
+<path d="M1179.3,780.3 Q1219.4,779.3 1260.5,781.0 M1261.4,780.2 Q1258.3,820.8 1258.4,859.3 M1261.5,860.4 Q1218.2,858.9 1180.6,861.0 M1180.4,860.5 Q1181.5,820.4 1180.7,780.3" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1220.0" y="814" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=62</text>
+<path d="M1260.6,779.8 Q1300.7,779.0 1340.9,778.6 M1341.0,781.5 Q1338.9,818.3 1340.6,859.5 M1340.2,859.1 Q1301.2,861.0 1259.3,859.7 M1260.5,861.6 Q1259.3,819.8 1258.4,780.2" fill="none" stroke="#9bb8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<text x="1300.0" y="814" font-size="18" fill="#8a8a8a" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">t=63</text>
+<path d="M510,648 Q660,636 946,420.0" fill="none" stroke="#d9534f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 9" marker-end="url(#arR)"/>
+<text x="1392" y="262" font-size="26" fill="#3d6fb5" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">a tile accumulator</text>
+<text x="1392" y="298" font-size="26" fill="#3d6fb5" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">[BM, BN]</text>
+<path d="M1384,250 Q1340,230 1364,250" fill="none" stroke="#3d6fb5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="1392" y="420" font-size="24" fill="#3d6fb5" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">each cell =</text>
+<text x="1392" y="456" font-size="24" fill="#3d6fb5" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">one 16x16</text>
+<text x="1392" y="492" font-size="24" fill="#3d6fb5" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">acc fragment,</text>
+<text x="1392" y="528" font-size="24" fill="#3d6fb5" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">lives in regs</text>
+<path d="M1386,470 Q1360,500 1348,540" fill="none" stroke="#3d6fb5" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="1392" y="640" font-size="24" fill="#d9534f" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">NOT a 2x2</text>
+<text x="1392" y="676" font-size="24" fill="#d9534f" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">cluster per warp</text>
+<text x="1392" y="712" font-size="24" fill="#d9534f" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">&#8212; stride is NW</text>
+<text x="684" y="938" font-size="23" fill="#2b2b2b" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">at one f, all 8 warps share the SAME A frag (row tm=f),</text>
+<text x="684" y="974" font-size="23" fill="#2b2b2b" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">each takes its own B frag (col tn=w)</text>
+<text x="684" y="1018" font-size="23" fill="#d9534f" text-anchor="start" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" opacity="1">warp w's B frag never changes with f &#8594; reloaded FR times</text>
+</svg>

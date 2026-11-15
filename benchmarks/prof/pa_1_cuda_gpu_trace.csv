@@ -1,0 +1,21 @@
+Start (ns),Duration (ns),CorrId,GrdX,GrdY,GrdZ,BlkX,BlkY,BlkZ,Reg/Trd,StcSMem (MB),DymSMem (MB),Bytes (MB),Throughput (MB/s),SrcMemKd,DstMemKd,Device,Ctx,GreenCtx,Strm,Name
+13112400,244442,20,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+13439912,244378,39,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+13756608,244282,58,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+14123415,244282,77,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+14438991,244218,96,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+14748231,244346,115,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+15149725,244378,134,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+15464693,244410,153,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+15767150,244378,172,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+16140100,244250,191,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+16455229,244249,210,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+16753205,244378,229,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+17126476,244218,248,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+17439268,244474,267,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+17755068,244314,286,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+18111443,244122,305,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+18425963,244282,324,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+18740995,244250,343,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+19122458,244474,362,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel
+19421010,244282,381,1,8,1,128,1,1,255,0.000,0.041,,,,,NVIDIA GeForce RTX 4090 (0),1,,7,paged_attn_kernel

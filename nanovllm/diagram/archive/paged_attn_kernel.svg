@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1060" viewBox="0 0 1900 1060" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1971c2"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f9e44"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e03131"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1971c2" stroke-width="1.2" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1900" height="1060" fill="#ffffff"/>
+
+  <!-- ============ title + launch config ============ -->
+  <text x="60" y="80" font-size="40" font-weight="600" fill="#1a1a1a" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', cursive">Paged Attention Kernel</text>
+  <g font-size="21" fill="#1a1a1a">
+    <text x="60" y="150">eg: Qwen3-32B attention read</text>
+    <text x="60" y="178">(decode / prefill, fp4 KV cache)</text>
+    <text x="60" y="250">grid =</text>
+    <text x="108" y="280">blockIdx.x = Nq   (query rows)</text>
+    <text x="108" y="310">blockIdx.y = KVH  (= 8)</text>
+    <text x="60" y="380">block =</text>
+    <text x="108" y="410">threadIdx.x = D = 128</text>
+  </g>
+  <g font-size="18" fill="#868e96">
+    <text x="60" y="470">Nq = batch * seqlen</text>
+    <text x="60" y="496">G  = H / KVH = 8 q heads per CTA</text>
+    <text x="60" y="522">-&gt; K/V read once per GQA group</text>
+  </g>
+
+  <!-- ============ q in global ============ -->
+  <rect x="100" y="610" width="340" height="270" rx="18" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+  <text x="270" y="598" font-size="22" fill="#1a1a1a" text-anchor="middle">H * D</text>
+  <text x="84" y="752" font-size="22" fill="#1a1a1a" text-anchor="end">Nq</text>
+  <line x1="100" y1="730" x2="440" y2="730" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="100" y1="752" x2="440" y2="752" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="270" y="730" width="85" height="22" fill="url(#hatch)" stroke="#1971c2" stroke-width="2.5" rx="3"/>
+  <text x="120" y="660" font-size="19" fill="#e03131">1 row, kv head h</text>
+  <text x="120" y="684" font-size="19" fill="#e03131">-&gt; G heads [G, D]</text>
+  <path d="M250,690 Q262,712 280,726" stroke="#e03131" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#ar)"/>
+  <text x="100" y="915" font-size="21" fill="#1971c2">q [Nq, H, D] bf16</text>
+  <path d="M357,741 Q470,760 552,812" stroke="#e8590c" stroke-width="2.5" fill="none" marker-end="url(#ao)"/>
+  <text x="560" y="740" font-size="19" fill="#e8590c">x scale, -&gt; fp32 smem</text>
+
+  <!-- ============ paged KV cache pool ============ -->
+  <text x="560" y="106" font-size="21" fill="#1971c2">K / V cache [num_blocks, 256, KVH, D/2] fp4</text>
+  <text x="1150" y="106" font-size="19" fill="#e03131">scale [.., D/16] e4m3</text>
+  <rect x="1410" y="94" width="22" height="12" fill="none" stroke="#e03131" stroke-width="2.5" rx="3"/>
+  <rect x="560" y="120" width="840" height="210" rx="18" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+  <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+    <rect x="600" y="150" width="90" height="150" rx="4"/>
+    <rect x="695" y="150" width="90" height="150" rx="4"/>
+    <rect x="790" y="150" width="90" height="150" rx="4" fill="#ebfbee"/>
+    <rect x="885" y="150" width="90" height="150" rx="4"/>
+    <rect x="980" y="150" width="90" height="150" rx="4"/>
+    <rect x="1075" y="150" width="90" height="150" rx="4" fill="#d3f9d8"/>
+    <rect x="1170" y="150" width="90" height="150" rx="4"/>
+    <rect x="1265" y="150" width="90" height="150" rx="4"/>
+  </g>
+  <rect x="790" y="150" width="90" height="150" rx="4" fill="none" stroke="#2f9e44" stroke-width="2.5"/>
+  <rect x="1075" y="150" width="90" height="150" rx="4" fill="none" stroke="#2f9e44" stroke-width="2.5"/>
+  <g font-size="15" fill="#868e96" text-anchor="middle">
+    <text x="645" y="292">0</text><text x="740" y="292">1</text><text x="835" y="292">2</text>
+    <text x="930" y="292">3</text><text x="1025" y="292">4</text><text x="1120" y="292">5</text>
+    <text x="1215" y="292">6</text><text x="1310" y="292">7</text>
+  </g>
+  <text x="580" y="318" font-size="15" fill="#868e96">phys block = 256 tok</text>
+  <!-- the 32-token tile being read -->
+  <rect x="1080" y="176" width="80" height="20" fill="url(#hatch)" stroke="#1971c2" stroke-width="2.5" rx="3"/>
+  <rect x="1178" y="160" width="168" height="48" rx="5" fill="#ffffff" stroke="#1971c2" stroke-width="1.2"/>
+  <text x="1186" y="180" font-size="17" fill="#1971c2">tile [32, D/2]</text>
+  <text x="1186" y="200" font-size="17" fill="#1971c2">(head h only)</text>
+  <path d="M1120,200 L1120,262" stroke="#2f9e44" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ag)"/>
+  <text x="790" y="320" font-size="18" fill="#2f9e44">loop tiles over ctx</text>
+
+  <!-- ============ block table ============ -->
+  <text x="560" y="412" font-size="20" fill="#1971c2">block_tables[seq]</text>
+  <g stroke="#1a1a1a" stroke-width="1.8" fill="none">
+    <rect x="560" y="428" width="46" height="38" rx="4" fill="#d3f9d8"/>
+    <rect x="606" y="428" width="46" height="38" rx="4" fill="#ebfbee"/>
+    <rect x="652" y="428" width="46" height="38" rx="4"/>
+    <rect x="698" y="428" width="46" height="38" rx="4"/>
+  </g>
+  <g font-size="19" fill="#1a1a1a" text-anchor="middle">
+    <text x="583" y="454">5</text><text x="629" y="454">2</text><text x="675" y="454">-1</text><text x="721" y="454">..</text>
+  </g>
+  <path d="M748,440 Q850,345 1105,304" stroke="#1971c2" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#ab)"/>
+  <g font-size="17" fill="#868e96">
+    <text x="560" y="500">tok t -&gt; phys = bt[t / 256]</text>
+    <text x="560" y="524">slot = phys*256 + t % 256</text>
+  </g>
+
+  <!-- ============ K tile (as K^T) ============ -->
+  <rect x="920" y="380" width="120" height="300" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2.5"/>
+  <text x="950" y="372" font-size="19" fill="#2f9e44" text-anchor="middle">32</text>
+  <text x="904" y="536" font-size="21" fill="#1a1a1a" text-anchor="end">D</text>
+  <text x="980" y="530" font-size="20" fill="#1971c2" text-anchor="middle" transform="rotate(-90 980 530)">K tile -&gt; smem (Kᵀ)</text>
+
+  <!-- ============ V tile ============ -->
+  <rect x="1100" y="560" width="300" height="120" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2.5"/>
+  <text x="1250" y="628" font-size="20" fill="#1971c2" text-anchor="middle">V tile [32, D] -&gt; smem</text>
+  <text x="1070" y="626" font-size="19" fill="#2f9e44" text-anchor="middle">32</text>
+  <text x="1250" y="550" font-size="21" fill="#1a1a1a" text-anchor="middle">D</text>
+
+  <!-- unpack arrows pool -> smem tiles -->
+  <path d="M1100,198 Q1020,280 1010,374" stroke="#e8590c" stroke-width="2.5" fill="none" marker-end="url(#ao)"/>
+  <path d="M1150,198 Q1440,300 1370,550" stroke="#e8590c" stroke-width="2.5" fill="none" marker-end="url(#ao)"/>
+  <g font-size="19" fill="#e8590c">
+    <text x="1072" y="400">unpack fp4 -&gt; fp32</text>
+    <text x="1072" y="425">apply per-16-group-scale</text>
+  </g>
+
+  <!-- ============ bottom row: q | S/P | O ============ -->
+  <rect x="560" y="760" width="300" height="120" fill="url(#hatch)" stroke="#1971c2" stroke-width="2.5"/>
+  <text x="710" y="826" font-size="20" fill="#1971c2" text-anchor="middle">q [G, D] smem</text>
+  <text x="544" y="826" font-size="21" fill="#1a1a1a" text-anchor="end">G</text>
+
+  <rect x="920" y="760" width="120" height="120" fill="#fff5f5" stroke="#e03131" stroke-width="2.5"/>
+  <rect x="924" y="776" width="112" height="15" fill="none" stroke="#e03131" stroke-width="2" rx="2"/>
+  <text x="980" y="830" font-size="20" fill="#e03131" text-anchor="middle">S / P</text>
+  <text x="980" y="856" font-size="18" fill="#e03131" text-anchor="middle">[G, 32]</text>
+
+  <rect x="1100" y="760" width="300" height="120" fill="#ebfbee" stroke="#2f9e44" stroke-width="2.5"/>
+  <rect x="1244" y="764" width="12" height="112" fill="none" stroke="#1971c2" stroke-width="2" rx="2"/>
+  <text x="1175" y="826" font-size="19" fill="#2f9e44" text-anchor="middle">acc O</text>
+  <text x="1330" y="826" font-size="19" fill="#2f9e44" text-anchor="middle">[G, D]</text>
+
+  <!-- dotted alignment lines -->
+  <g stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 5" fill="none">
+    <line x1="920" y1="680" x2="920" y2="760"/><line x1="1040" y1="680" x2="1040" y2="760"/>
+    <line x1="1100" y1="680" x2="1100" y2="760"/><line x1="1400" y1="680" x2="1400" y2="760"/>
+    <line x1="860" y1="760" x2="920" y2="760"/><line x1="860" y1="880" x2="920" y2="880"/>
+    <line x1="1040" y1="760" x2="1100" y2="760"/><line x1="1040" y1="880" x2="1100" y2="880"/>
+  </g>
+
+  <!-- S notes -->
+  <path d="M760,930 Q860,900 920,786" stroke="#e03131" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#ar)"/>
+  <g font-size="19">
+    <text x="560" y="950" fill="#e03131">S = q · Kᵀ : warp -&gt; head,</text>
+    <text x="700" y="975" fill="#e03131">lane -&gt; token</text>
+    <text x="560" y="1005" fill="#2f9e44">online softmax: m, l (reg)</text>
+    <text x="560" y="1030" fill="#2f9e44">P, δ -&gt; smem</text>
+  </g>
+  <!-- O notes -->
+  <path d="M1250,930 L1250,884" stroke="#1971c2" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ab)"/>
+  <g font-size="19">
+    <text x="1100" y="950" fill="#1971c2">O = O · δ + P · V</text>
+    <text x="1100" y="975" fill="#1971c2">thread d -&gt; column d</text>
+    <text x="1100" y="1000" fill="#1971c2">(G accumulators in reg)</text>
+  </g>
+
+  <!-- ============ output ============ -->
+  <path d="M1404,820 L1676,820" stroke="#e8590c" stroke-width="2.5" marker-end="url(#ao)"/>
+  <text x="1430" y="806" font-size="19" fill="#e8590c">O / l -&gt; bf16</text>
+  <text x="1430" y="848" font-size="19" fill="#e8590c">reg -&gt; global</text>
+  <rect x="1684" y="798" width="44" height="44" fill="none" stroke="#1971c2" stroke-width="2.5" rx="6"/>
+  <text x="1620" y="886" font-size="20" fill="#1971c2">o [Nq, H, D] bf16</text>
+
+  <!-- ============ algo ============ -->
+  <g font-size="20" fill="#2f9e44">
+    <text x="1480" y="250">Algo</text>
+    <text x="1480" y="280">1. Load q [G, D] -&gt; smem</text>
+    <text x="1480" y="318">2. Loop 32-tok tiles over ctx:</text>
+    <text x="1516" y="346">block table -&gt; phys slot,</text>
+    <text x="1516" y="374">dequant K, V -&gt; smem</text>
+    <text x="1480" y="412">3. S = q·Kᵀ, online softmax</text>
+    <text x="1516" y="440">(m, l on reg), P -&gt; smem</text>
+    <text x="1480" y="478">4. O = O·δ + P·V (on reg)</text>
+    <text x="1480" y="516">5. write O / l to global</text>
+  </g>
+</svg>

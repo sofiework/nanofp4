@@ -1,0 +1,20 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 149548 (/usr/bin/python3.12)
+==PROF== Profiling "_nosplitk_gemm_kernel": 0%....50%....100% - 3 passes
+==PROF== Disconnected from process 149548
+[149548] python3.12@127.0.0.1
+  _nosplitk_gemm_kernel (1, 160, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------------------------------------------- ----------- ------------
+    Metric Name                                                Metric Unit Metric Value
+    ---------------------------------------------------------- ----------- ------------
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                          0
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                          9
+    l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum                        1228960
+    l1tex__data_pipe_lsu_wavefronts_mem_shared_op_st.sum                         104969
+    smsp__inst_executed_op_shared_ld.sum                              inst       565280
+    smsp__inst_executed_op_shared_st.sum                              inst       104960
+    smsp__sass_average_data_bytes_per_wavefront_mem_shared.pct           %        38.10
+    ---------------------------------------------------------- ----------- ------------
+

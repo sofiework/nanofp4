@@ -1,0 +1,22 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 158565 (/usr/bin/python3.12)
+==PROF== Profiling "_nvfp4_gemm_kernel": 0%....50%....100% - 3 passes
+==PROF== Disconnected from process 158565
+[158565] python3.12@127.0.0.1
+  _nvfp4_gemm_kernel (16, 80, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------------------------------------------- ----------- ------------
+    Metric Name                                                Metric Unit Metric Value
+    ---------------------------------------------------------- ----------- ------------
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                          0
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                          0
+    l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum                       65863680
+    l1tex__data_pipe_lsu_wavefronts_mem_shared_op_st.sum                        1966080
+    smsp__inst_executed.sum                                           inst   1941575680
+    smsp__inst_executed_op_shared_ld.sum                              inst     22261760
+    smsp__inst_executed_op_shared_st.sum                              inst      1966080
+    smsp__sass_average_data_bytes_per_wavefront_mem_shared.pct           %        70.04
+    smsp__sass_thread_inst_executed_op_integer_pred_on.sum            inst  30232739840
+    ---------------------------------------------------------- ----------- ------------
+

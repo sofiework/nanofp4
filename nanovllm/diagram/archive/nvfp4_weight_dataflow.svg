@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2330" height="1228" viewBox="0 0 2330 1228">
+<defs>
+<marker id="ah-656d7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#656d7a"/></marker>
+<marker id="ah-a85d0c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a85d0c"/></marker>
+<marker id="ah-b9690b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b9690b"/></marker>
+<marker id="ah-7b4bab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b4bab"/></marker>
+<marker id="ah-1b7a46" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1b7a46"/></marker>
+<marker id="ah-2f6fb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f6fb3"/></marker>
+<marker id="ah-0f7a5f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f7a5f"/></marker>
+<marker id="ah-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker>
+<pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="7" stroke="#c0392b" stroke-width="2" opacity="0.4"/></pattern>
+</defs>
+<rect x="0.0" y="0.0" width="2330.0" height="1228.0" rx="5" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="28.0" y="44.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="23" fill="#15171c" text-anchor="start" font-weight="700">NVFP4 weight tile: DRAM → tensor-core operand, one K-loop iteration</text>
+<text x="28.0" y="70.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#656d7a" text-anchor="start" font-weight="400">Qwen3-32B merged QKV, K=5120 → N=10240, group 16   ·   prefill tile BLOCK_M=128, BLOCK_N=128, BLOCK_K=64, 8 warps   ·   y = memory hierarchy, x = time</text>
+<text x="28.0" y="91.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#656d7a" text-anchor="start" font-weight="400">Every arrow and instruction count is read off the compiled Triton IR + PTX (ir_probe.py / ptx_probe.py) — not an idealised schematic.</text>
+<text x="2302.0" y="70.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#656d7a" text-anchor="end" font-weight="400">IR/PTX: Triton 3.5.1, sm_86</text>
+<text x="2302.0" y="88.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" fill="#656d7a" text-anchor="end" font-weight="400">ncu counters: Triton 3.4, L40S sm_89</text>
+<text x="28.0" y="144.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15.5" fill="#15171c" text-anchor="start" font-weight="700">A  ·  arithmetic decode — the stock nvfp4_gemm.py path</text>
+<text x="28.0" y="165.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#1b7a46" text-anchor="start" font-weight="400">the weight rides the cp.async pipeline: its latency is hidden, and the ALU pays for the decode</text>
+<rect x="218.0" y="190.0" width="2084.0" height="66.0" rx="0" fill="#f6f7f9" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="221.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">DRAM</text>
+<text x="204.0" y="236.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">packed weight, x, scales</text>
+<rect x="218.0" y="256.0" width="2084.0" height="66.0" rx="0" fill="#eaedf1" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="287.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">L2</text>
+<text x="204.0" y="302.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">the 26 MB weight is L2-resident</text>
+<rect x="218.0" y="322.0" width="2084.0" height="66.0" rx="0" fill="#f6f7f9" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="353.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">L1 / TEX</text>
+<text x="204.0" y="368.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">physically the same SRAM as SMEM</text>
+<rect x="218.0" y="388.0" width="2084.0" height="66.0" rx="0" fill="#eaedf1" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="419.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">SMEM</text>
+<text x="204.0" y="434.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">compiler-managed: no user array</text>
+<rect x="218.0" y="454.0" width="2084.0" height="66.0" rx="0" fill="#f6f7f9" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="485.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">REGISTERS</text>
+<text x="204.0" y="500.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">where the decode happens</text>
+<rect x="218.0" y="520.0" width="2084.0" height="66.0" rx="0" fill="#eaedf1" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="551.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">TENSOR CORE</text>
+<text x="204.0" y="566.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">mma.sync.m16n8k16.f16</text>
+<line x1="688.0" y1="190" x2="688.0" y2="586" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="796.0" y1="190" x2="796.0" y2="586" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="1064.0" y1="190" x2="1064.0" y2="586" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="1382.0" y1="190" x2="1382.0" y2="586" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="1778.0" y1="190" x2="1778.0" y2="586" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="2078.0" y1="190" x2="2078.0" y2="586" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<rect x="228.0" y="198.0" width="450.0" height="248.0" rx="6" fill="#00000004" stroke="#d1d6dd" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="240.0" y="214.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.4" fill="#656d7a" text-anchor="start" font-weight="700">PROLOGUE — 3 stages issued ahead</text>
+<path d="M 268.0 237.0 L 268.0 407.0" fill="none" stroke="#2f6fb3" stroke-width="2.3" marker-end="url(#ah-2f6fb3)"/>
+<text x="278.0" y="308.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#2f6fb3" text-anchor="start" font-weight="700">cp.async.cg ×16</text>
+<text x="278.0" y="323.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">x tile 128×64 fp16 = 16 KB</text>
+<text x="278.0" y="336.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">triple-buffered</text>
+<path d="M 493.0 237.0 L 493.0 407.0" fill="none" stroke="#b9690b" stroke-width="2.3" marker-end="url(#ah-b9690b)"/>
+<text x="503.0" y="308.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#b9690b" text-anchor="start" font-weight="700">cp.async.ca ×8</text>
+<text x="503.0" y="323.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">packed w 32×128 u8 = 4 KB</text>
+<text x="503.0" y="336.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">triple-buffered</text>
+<line x1="742.0" y1="196.0" x2="742.0" y2="640.0" stroke="#656d7a" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="742.0" y="212.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.3" fill="#656d7a" text-anchor="middle" font-weight="700">cp.async</text>
+<text x="742.0" y="225.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.3" fill="#656d7a" text-anchor="middle" font-weight="700">.wait_group</text>
+<rect x="812.0" y="391.0" width="236.0" height="30.0" rx="5" fill="#2f6fb31c" stroke="#2f6fb3" stroke-width="1.2"/>
+<text x="822.0" y="410.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#2f6fb3" text-anchor="start" font-weight="700">SMEM x[3][128×64]</text>
+<rect x="812.0" y="425.0" width="236.0" height="30.0" rx="5" fill="#b9690b1c" stroke="#b9690b" stroke-width="1.2"/>
+<text x="822.0" y="444.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#b9690b" text-anchor="start" font-weight="700">SMEM w[3][32×128]</text>
+<text x="812.0" y="473.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">48 KB + 12 KB of the 61 KB budget</text>
+<path d="M 1098.0 435.0 L 1098.0 473.0" fill="none" stroke="#2f6fb3" stroke-width="2.3" marker-end="url(#ah-2f6fb3)"/>
+<text x="1108.0" y="447.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#2f6fb3" text-anchor="start" font-weight="700">ldmatrix ×2</text>
+<text x="1108.0" y="462.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">→ MMA A-operand</text>
+<path d="M 1260.0 435.0 L 1260.0 473.0" fill="none" stroke="#b9690b" stroke-width="2.3" marker-end="url(#ah-b9690b)"/>
+<text x="1270.0" y="447.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#b9690b" text-anchor="start" font-weight="700">ld.shared ×28</text>
+<text x="1270.0" y="462.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">→ blocked u8</text>
+<path d="M 1412.0 237.0 L 1412.0 451.0" fill="none" stroke="#0f7a5f" stroke-width="1.9" marker-end="url(#ah-0f7a5f)" stroke-dasharray="5 3"/>
+<text x="1422.0" y="330.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#0f7a5f" text-anchor="start" font-weight="700">ld.global ×6</text>
+<text x="1422.0" y="345.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">per-group scale 4×128 fp8 = 1 KB</text>
+<text x="1422.0" y="358.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">never pipelined</text>
+<rect x="1396.0" y="457.0" width="368.0" height="30.0" rx="5" fill="#a85d0c1c" stroke="#a85d0c" stroke-width="1.2"/>
+<text x="1406.0" y="476.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#a85d0c" text-anchor="start" font-weight="700">ALU decode, in registers</text>
+<text x="1396.0" y="505.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.6" fill="#656d7a" text-anchor="start" font-weight="400">prmt ×216  ·  selp ×251  ·  mul.f16 ×256  ·  fma ×64</text>
+<rect x="1396.0" y="513.0" width="368.0" height="20.0" rx="4" fill="#c0392b14" stroke="#c0392b" stroke-width="1.2"/>
+<text x="1404.0" y="527.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.4" fill="#c0392b" text-anchor="start" font-weight="700">255 registers · 32 B SPILLED to local</text>
+<rect x="1794.0" y="457.0" width="268.0" height="58.0" rx="5" fill="#1b7a4612" stroke="#1b7a46" stroke-width="1.2"/>
+<text x="1806.0" y="476.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#1b7a46" text-anchor="start" font-weight="700">no layout fix needed</text>
+<text x="1806.0" y="493.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">the decode is elementwise, so it</text>
+<text x="1806.0" y="507.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">preserves the loaded layout</text>
+<path d="M 2104.0 501.0 L 2104.0 539.0" fill="none" stroke="#a85d0c" stroke-width="2.3" marker-end="url(#ah-a85d0c)"/>
+<text x="2114.0" y="513.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#a85d0c" text-anchor="start" font-weight="700">mma.sync ×64</text>
+<text x="2114.0" y="528.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">fp16×fp16 → fp32</text>
+<rect x="2094.0" y="567.0" width="192.0" height="28.0" rx="5" fill="#1b7a461c" stroke="#1b7a46" stroke-width="1.2"/>
+<text x="2104.0" y="585.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#1b7a46" text-anchor="start" font-weight="700">acc 128×128 f32</text>
+<text x="28.0" y="690.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15.5" fill="#15171c" text-anchor="start" font-weight="700">B  ·  lookup-table decode</text>
+<text x="28.0" y="711.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#7b4bab" text-anchor="start" font-weight="400">the 32 B gather frees the ALU — but its data-dependent address throws the weight OUT of the cp.async pipeline</text>
+<rect x="218.0" y="736.0" width="2084.0" height="66.0" rx="0" fill="#f6f7f9" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="767.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">DRAM</text>
+<text x="204.0" y="782.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">packed weight, x, scales</text>
+<rect x="218.0" y="802.0" width="2084.0" height="66.0" rx="0" fill="#eaedf1" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="833.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">L2</text>
+<text x="204.0" y="848.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">the 26 MB weight is L2-resident</text>
+<rect x="218.0" y="868.0" width="2084.0" height="66.0" rx="0" fill="#f6f7f9" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="899.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">L1 / TEX</text>
+<text x="204.0" y="914.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">physically the same SRAM as SMEM</text>
+<rect x="218.0" y="934.0" width="2084.0" height="66.0" rx="0" fill="#eaedf1" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="965.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">SMEM</text>
+<text x="204.0" y="980.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">compiler-managed: no user array</text>
+<rect x="218.0" y="1000.0" width="2084.0" height="66.0" rx="0" fill="#f6f7f9" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="1031.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">REGISTERS</text>
+<text x="204.0" y="1046.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">where the decode happens</text>
+<rect x="218.0" y="1066.0" width="2084.0" height="66.0" rx="0" fill="#eaedf1" stroke="#d1d6dd" stroke-width="0.8"/>
+<text x="204.0" y="1097.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="end" font-weight="700">TENSOR CORE</text>
+<text x="204.0" y="1112.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.4" fill="#656d7a" text-anchor="end" font-weight="400">mma.sync.m16n8k16.f16</text>
+<line x1="688.0" y1="736" x2="688.0" y2="1132" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="796.0" y1="736" x2="796.0" y2="1132" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="1064.0" y1="736" x2="1064.0" y2="1132" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="1382.0" y1="736" x2="1382.0" y2="1132" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="1778.0" y1="736" x2="1778.0" y2="1132" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="2078.0" y1="736" x2="2078.0" y2="1132" stroke="#d1d6dd" stroke-width="0.9" stroke-dasharray="3 4"/>
+<rect x="228.0" y="744.0" width="450.0" height="248.0" rx="6" fill="#00000004" stroke="#d1d6dd" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="240.0" y="760.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.4" fill="#656d7a" text-anchor="start" font-weight="700">PROLOGUE — x tile only</text>
+<path d="M 268.0 783.0 L 268.0 953.0" fill="none" stroke="#2f6fb3" stroke-width="2.3" marker-end="url(#ah-2f6fb3)"/>
+<text x="278.0" y="854.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#2f6fb3" text-anchor="start" font-weight="700">cp.async.cg ×16</text>
+<text x="278.0" y="869.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">x tile 16 KB</text>
+<text x="278.0" y="882.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">still triple-buffered</text>
+<rect x="468.0" y="789.0" width="200.0" height="164.0" rx="6" fill="#ffffff" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="468.0" y="789.0" width="200.0" height="164.0" rx="6" fill="url(#hatch)"/>
+<text x="482.0" y="813.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.6" fill="#c0392b" text-anchor="start" font-weight="700">cp.async.ca ×0</text>
+<text x="482.0" y="832.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.4" fill="#c0392b" text-anchor="start" font-weight="400">the gather&#x27;s address depends on</text>
+<text x="482.0" y="846.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.4" fill="#c0392b" text-anchor="start" font-weight="400">the weight bytes, so the pipeliner</text>
+<text x="482.0" y="860.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.4" fill="#c0392b" text-anchor="start" font-weight="400">cannot hoist the weight load</text>
+<line x1="742.0" y1="742.0" x2="742.0" y2="1186.0" stroke="#656d7a" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="742.0" y="758.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.3" fill="#656d7a" text-anchor="middle" font-weight="700">cp.async</text>
+<text x="742.0" y="771.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.3" fill="#656d7a" text-anchor="middle" font-weight="700">.wait_group</text>
+<rect x="812.0" y="952.0" width="236.0" height="30.0" rx="5" fill="#2f6fb31c" stroke="#2f6fb3" stroke-width="1.2"/>
+<text x="822.0" y="971.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#2f6fb3" text-anchor="start" font-weight="700">SMEM x[3][128×64]</text>
+<text x="812.0" y="1003.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.4" fill="#c0392b" text-anchor="start" font-weight="400">the weight never lands here</text>
+<path d="M 1098.0 981.0 L 1098.0 1019.0" fill="none" stroke="#2f6fb3" stroke-width="2.3" marker-end="url(#ah-2f6fb3)"/>
+<text x="1108.0" y="993.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#2f6fb3" text-anchor="start" font-weight="700">ldmatrix</text>
+<text x="1108.0" y="1008.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">→ MMA A-operand</text>
+<path d="M 1242.0 783.0 L 1242.0 1019.0" fill="none" stroke="#b9690b" stroke-width="2.5" marker-end="url(#ah-b9690b)"/>
+<text x="1252.0" y="887.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#b9690b" text-anchor="start" font-weight="700">ld.global</text>
+<text x="1252.0" y="902.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#c0392b" text-anchor="start" font-weight="400">packed w 4 KB — synchronous,</text>
+<text x="1252.0" y="915.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#c0392b" text-anchor="start" font-weight="400">blocking, latency exposed</text>
+<rect x="1532.0" y="886.0" width="180.0" height="30.0" rx="5" fill="#7b4bab1c" stroke="#7b4bab" stroke-width="1.2"/>
+<text x="1542.0" y="905.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#7b4bab" text-anchor="start" font-weight="700">LUT: 16×fp16 = 32 B, L1-resident</text>
+<path d="M 1416.0 917.0 L 1416.0 997.0" fill="none" stroke="#7b4bab" stroke-width="2.1" marker-end="url(#ah-7b4bab)"/>
+<text x="1426.0" y="943.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#7b4bab" text-anchor="start" font-weight="700">ld.global ×40</text>
+<text x="1426.0" y="958.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">gathered once per nibble</text>
+<text x="1426.0" y="971.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">(Triton has no __shared__)</text>
+<rect x="1396.0" y="1003.0" width="368.0" height="30.0" rx="5" fill="#a85d0c1c" stroke="#a85d0c" stroke-width="1.2"/>
+<text x="1406.0" y="1022.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#a85d0c" text-anchor="start" font-weight="700">the gather IS the decode</text>
+<text x="1396.0" y="1051.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.6" fill="#656d7a" text-anchor="start" font-weight="400">prmt ×16  ·  selp ×44  ·  mul.f16 ×64  ·  fma ×0</text>
+<rect x="1396.0" y="1059.0" width="368.0" height="20.0" rx="4" fill="#1b7a4614" stroke="#1b7a46" stroke-width="1.2"/>
+<text x="1404.0" y="1073.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.4" fill="#1b7a46" text-anchor="start" font-weight="700">217 registers · 0 spills</text>
+<path d="M 1822.0 1015.0 L 1822.0 983.0" fill="none" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ah-c0392b)"/>
+<path d="M 1864.0 983.0 L 1864.0 1015.0" fill="none" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ah-c0392b)" stroke-dasharray="4 3"/>
+<text x="1878.0" y="973.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#c0392b" text-anchor="start" font-weight="700">4× ttg.convert_layout</text>
+<text x="1878.0" y="989.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#c0392b" text-anchor="start" font-weight="400">the gather result is not in the</text>
+<text x="1878.0" y="1002.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#c0392b" text-anchor="start" font-weight="400">dot-operand layout, so it is</text>
+<text x="1878.0" y="1015.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#c0392b" text-anchor="start" font-weight="400">round-tripped through SMEM</text>
+<text x="1794.0" y="1047.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="400">st.shared ×14 · ldmatrix ×8</text>
+<text x="1794.0" y="1062.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#c0392b" text-anchor="start" font-weight="400">→ 52 M smem bank conflicts at M=2048</text>
+<path d="M 2104.0 1047.0 L 2104.0 1085.0" fill="none" stroke="#a85d0c" stroke-width="2.3" marker-end="url(#ah-a85d0c)"/>
+<text x="2114.0" y="1059.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#a85d0c" text-anchor="start" font-weight="700">mma.sync ×64</text>
+<text x="2114.0" y="1074.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.3" fill="#656d7a" text-anchor="start" font-weight="400">identical MMA work</text>
+<rect x="2094.0" y="1113.0" width="192.0" height="28.0" rx="5" fill="#1b7a461c" stroke="#1b7a46" stroke-width="1.2"/>
+<text x="2104.0" y="1131.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.4" fill="#1b7a46" text-anchor="start" font-weight="700">acc 128×128 f32</text>
+<rect x="28.0" y="1146.0" width="2274.0" height="62.0" rx="6" fill="#f7f8fa" stroke="#d1d6dd" stroke-width="1.2"/>
+<text x="46.0" y="1167.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" fill="#15171c" text-anchor="start" font-weight="700">The trade, in one line</text>
+<text x="46.0" y="1185.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.2" fill="#656d7a" text-anchor="start" font-weight="400">A keeps the weight on the async pipeline and pays in ALU: 251 selp + 256 mul.f16 per loop body, 255 registers, 32 B spilled to local memory.</text>
+<text x="46.0" y="1200.0" font-family="Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.2" fill="#656d7a" text-anchor="start" font-weight="400">B trades all of that for a 32 B L1 gather, then gives some back as exposed load latency and 4 layout conversions. Net on L40S at M=2048: B is 1.43× faster.</text>
+</svg>
