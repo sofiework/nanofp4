@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="800" viewBox="0 0 920 800" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="r" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#d62828" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="g" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#2a9d3f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="920" height="800" fill="#f5f8fc"/>
+
+  <g fill="#ffffff" stroke="#1e1e1e" stroke-width="1.8">
+    <rect x="320" y="30" width="280" height="72" rx="14"/>
+    <rect x="320" y="140" width="280" height="60" rx="14"/>
+    <rect x="320" y="420" width="280" height="50" rx="14"/>
+    <rect x="320" y="505" width="280" height="60" rx="14"/>
+    <rect x="320" y="710" width="280" height="60" rx="14"/>
+  </g>
+
+  <!-- fixed-weights group -->
+  <rect x="60" y="245" width="800" height="125" rx="18" fill="none" stroke="#1e1e1e" stroke-width="1.4" stroke-dasharray="6 6"/>
+  <text x="80" y="268" font-size="13" fill="#555">same model · NVFP4 weights (fixed)</text>
+  <g fill="#ffffff" stroke="#1e1e1e" stroke-width="1.8">
+    <rect x="100" y="290" width="200" height="56" rx="14"/>
+    <rect x="360" y="290" width="200" height="56" rx="14"/>
+    <rect x="620" y="290" width="200" height="56" rx="14"/>
+  </g>
+
+  <!-- decision -->
+  <path d="M460 595 L540 635 L460 675 L380 635 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <g font-size="15" fill="#1e1e1e" text-anchor="middle">
+    <text x="460" y="60">10 reference sequences</text>
+    <text x="460" y="84" font-size="13" fill="#555">code · docs · reasoning · 16K</text>
+    <text x="460" y="166">feed reference token</text>
+    <text x="460" y="188" font-size="13" fill="#555">teacher forcing</text>
+    <text x="200" y="323">bf16 KV</text>
+    <text x="460" y="323">FP8 KV</text>
+    <text x="720" y="323">NVFP4 KV</text>
+    <text x="460" y="450">log-probs over vocab</text>
+    <text x="460" y="531">KL + top-1 agree</text>
+    <text x="460" y="553" font-size="13" fill="#555">vs bf16</text>
+    <text x="460" y="640">last token?</text>
+    <text x="460" y="736">summary table</text>
+    <text x="460" y="758" font-size="13" fill="#555">KL by position plot</text>
+  </g>
+
+  <g fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round">
+    <path d="M460 102 L460 136" marker-end="url(#a)"/>
+    <path d="M400 200 L210 286" marker-end="url(#a)"/>
+    <path d="M460 200 L460 286" marker-end="url(#a)"/>
+    <path d="M520 200 L710 286" marker-end="url(#a)"/>
+    <path d="M210 346 L400 416" marker-end="url(#a)"/>
+    <path d="M460 346 L460 416" marker-end="url(#a)"/>
+    <path d="M710 346 L520 416" marker-end="url(#a)"/>
+    <path d="M460 470 L460 501" marker-end="url(#a)"/>
+    <path d="M460 565 L460 591" marker-end="url(#a)"/>
+  </g>
+
+  <!-- dotted data link: bf16 is the reference P -->
+  <path d="M100 318 L50 318 Q40 318 40 328 L40 525 Q40 535 50 535 L316 535" fill="none" stroke="#1e1e1e" stroke-width="1.4" stroke-dasharray="3 5" marker-end="url(#a)"/>
+  <text x="52" y="430" font-size="12" fill="#555">reference P</text>
+
+  <!-- no: next token (red loop back) -->
+  <path d="M540 635 L880 635 Q890 635 890 625 L890 180 Q890 170 880 170 L604 170" fill="none" stroke="#d62828" stroke-width="1.6" marker-end="url(#r)"/>
+  <text x="900" y="410" font-size="13" fill="#d62828" transform="rotate(90 900 410)" text-anchor="middle">no · next token</text>
+
+  <!-- yes: done (green) -->
+  <path d="M460 675 L460 706" fill="none" stroke="#2a9d3f" stroke-width="1.6" marker-end="url(#g)"/>
+  <text x="472" y="696" font-size="13" fill="#2a9d3f">yes</text>
+</svg>
