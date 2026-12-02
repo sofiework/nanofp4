@@ -14,7 +14,7 @@ Full-vocab log-probs are never stored. B reference sequences are batched per ste
 
 Run (from the repo root, one GPU >= 48 GB, sm_89+ for the e4m3 fp4 scale):
   NVFP4_SPLIT_K=1 python benchmarks/kv_kl/bench_kv_kl.py --model <Qwen3-32B_nvfp4> \
-      --refs benchmarks/kv_kl/refs --out benchmarks/results/kv_kl --batch 4
+      --refs benchmarks/kv_kl/refs --out benchmarks/results/kv_kl --batch 4 [--shard 0/2]
 """
 import os, sys, json, glob, time, argparse
 import numpy as np
@@ -122,6 +122,8 @@ def main():
     ap.add_argument("--seq-len", type=int, default=16384)
     ap.add_argument("--batch", type=int, default=4, help="reference sequences per decode batch")
     ap.add_argument("--limit", type=int, default=0, help="only the first N refs (smoke test)")
+    ap.add_argument("--shard", default="0/1", help="k/n: run refs k, k+n, k+2n, ... so n jobs split the refs "
+                                                   "independently; each writes per_token_shard{k}of{n}.npz")
     ap.add_argument("--log-every", type=int, default=512)
     args = ap.parse_args()
     configs = args.configs.split(",")
@@ -130,6 +132,8 @@ def main():
         print("WARNING: NVFP4_SPLIT_K != 1 -> the split-K decode GEMM is non-deterministic and adds noise to KL")
 
     refs = load_refs(args.refs, args.seq_len)
+    shard, num_shards = map(int, args.shard.split("/"))
+    refs = refs[shard::num_shards]
     if args.limit:
         refs = refs[:args.limit]
     print(f"{len(refs)} refs x {args.seq_len} tokens, configs={configs}, batch={args.batch}")
@@ -162,6 +166,7 @@ def main():
           f"{torch.cuda.get_device_properties(0).total_memory / G:.1f}G on {torch.cuda.get_device_name(0)}")
 
     os.makedirs(args.out, exist_ok=True)
+    out_path = os.path.join(args.out, f"per_token_shard{shard}of{num_shards}.npz")
     results = {}
     for i in range(0, len(refs), B):
         chunk = refs[i:i + B]
@@ -175,9 +180,9 @@ def main():
         # write after every batch so a killed job keeps what finished
         names = [r["name"] for r in refs[:i + len(chunk)]]
         domains = [r["domain"] for r in refs[:i + len(chunk)]]
-        np.savez(os.path.join(args.out, "per_token.npz"), names=np.array(names), domains=np.array(domains),
+        np.savez(out_path, names=np.array(names), domains=np.array(domains),
                  configs=np.array(configs), **{k: np.concatenate(v) for k, v in results.items()})
-    print("done ->", os.path.join(args.out, "per_token.npz"))
+    print("done ->", out_path)
     dist.destroy_process_group()
 
 

@@ -1,4 +1,5 @@
-"""Summary table + KL-by-position plot from bench_kv_kl.py's per_token.npz (spec: kv_quant_kl_plan.md).
+"""Summary table + KL-by-position plot from bench_kv_kl.py's per_token_shard*.npz, all shards merged
+(spec: kv_quant_kl_plan.md).
 
   summary.md          : mean / median / p99 / max KL and top-1 agreement, columns bf16 vs FP8, bf16 vs NVFP4
                         (+ per-domain mean KL, and the bf16_repeat determinism check if it was run)
@@ -8,7 +9,7 @@ The last position has no next reference token, so it is kept for KL / top-1 (bot
 
 Run: python benchmarks/kv_kl/plot_kv_kl.py --out benchmarks/results/kv_kl
 """
-import os, argparse
+import os, glob, argparse
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -22,7 +23,11 @@ def main():
     ap.add_argument("--out", default="benchmarks/results/kv_kl")
     ap.add_argument("--bucket", type=int, default=1024)
     args = ap.parse_args()
-    d = np.load(os.path.join(args.out, "per_token.npz"))
+    shards = [np.load(p) for p in sorted(glob.glob(os.path.join(args.out, "per_token_shard*.npz")))]
+    assert shards, f"no per_token_shard*.npz in {args.out}"
+    assert all(list(z["configs"]) == list(shards[0]["configs"]) for z in shards), "shards ran different configs"
+    d = {k: np.concatenate([z[k] for z in shards]) for k in shards[0].files if k != "configs"}
+    d["configs"] = shards[0]["configs"]
     configs = [c for c in d["configs"] if c != "bf16"]
     quant = [c for c in configs if c != "bf16_repeat"]
     names, domains = list(d["names"]), list(d["domains"])
