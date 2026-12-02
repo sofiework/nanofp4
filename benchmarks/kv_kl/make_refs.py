@@ -91,7 +91,9 @@ def fetch():
     for name, gid in BOOKS:
         path = os.path.join(RAW, f"{name}.txt")
         if not os.path.exists(path):
-            url = f"https://www.gutenberg.org/cache/epub/{gid}/pg{gid}.txt"
+            # gutenberg.org answers 503 to scripted requests from PACE; the pglaf mirror serves the same file
+            digits = "/".join(str(gid)[:-1])
+            url = f"https://aleph.pglaf.org/{digits}/{gid}/{gid}-0.txt"
             print("fetch", url)
             urllib.request.urlretrieve(url, path)
 
