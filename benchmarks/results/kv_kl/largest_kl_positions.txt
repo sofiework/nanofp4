@@ -1,0 +1,16 @@
+== fp8: positions with KL > 5: 12 of 163840; top 0.1% of positions carry 25.7% of total KL
+   KL at t=0 per seq: [0.0010000000474974513, 0.0010000000474974513, 0.0, 0.0, 0.0, 0.0010000000474974513, 0.0, 0.0, 0.0010000000474974513, 0.0]
+   26.45  code_triton_lang         t= 3711 top1_agree=0 ctx=...'))\n\n    def __rsub__(' next='self'
+   23.75  code_numpy_lib           t= 4711 top1_agree=0 ctx=...'_pad)\n        left_slice = _' next='slice'
+   20.55  reason_logic             t=15670 top1_agree=0 ctx=...'). No, Chen is in ' next=' use'
+   20.52  doc_moby_dick            t=16242 top1_agree=0 ctx=...' of the room, the harpo' next='one'
+   20.22  code_triton_lang         t=12681 top1_agree=0 ctx=...'_max(self, offsets: Sequence[' next='constexpr'
+   13.43  code_torch_nn            t= 9834 top1_agree=1 ctx=...': https://arxiv.org/' next='abs'
+== fp4: positions with KL > 5: 40 of 163840; top 0.1% of positions carry 10.8% of total KL
+   KL at t=0 per seq: [0.0020000000949949026, 0.0020000000949949026, 0.0, 0.0, 0.006000000052154064, 0.0020000000949949026, 0.004999999888241291, 0.006000000052154064, 0.0020000000949949026, 0.006000000052154064]
+   24.49  code_numpy_lib           t= 4711 top1_agree=0 ctx=...'_pad)\n        left_slice = _' next='slice'
+   22.98  reason_code              t=11947 top1_agree=0 ctx=...' x.\n\n    Optional args lo (' next=' \\'
+   22.80  code_triton_lang         t= 9006 top1_agree=0 ctx=...' sanitize_overflow=True, _semantic=_' next='semantic'
+   22.29  doc_origin_of_species    t=12109 top1_agree=0 ctx=...'ging of the\nouter tail-fe' next='athers'
+   20.02  code_numpy_lib           t= 4795 top1_agree=0 ctx=...' area\n            pad_area = _' next='slice'
+   19.86  code_transformers_gen    t=10587 top1_agree=0 ctx=...' None]\n            for key in dead' next='_keys'
