@@ -95,3 +95,17 @@ Error bars: ±1 std across sequences of the per-sequence 1K-bucket mean; no lowe
 - Flow diagram: `diagram/kv_kl_flow.svg` / `.png`.
 - Raw per-token data: `per_token_shard*.npz`, with keys `kl_fp8`, `kl_fp4`, `top1_fp8`, `top1_fp4`,
   `nll_bf16`, `nll_fp8`, `nll_fp4`, `names`, `domains`.
+
+## Baseline: weight quantization (added 2026-12-03)
+
+KL(P_bf16 weights || Q_NVFP4 weights), both with bf16 KV, same 10 refs and the same teacher-forced decode
+(`benchmarks/kv_kl/bench_w_kl.py --mode joint`, H200, `NVFP4_SPLIT_K=1`). Raw data: `benchmarks/results/kv_kl_weights/`.
+
+| source of error (vs its own full-precision reference) | mean KL | vs weight KL |
+|---|---|---|
+| NVFP4 weights (bf16 -> NVFP4, bf16 KV) | 6.78e-02 | 1.00x |
+| NVFP4 KV (on top of NVFP4 weights) | 4.52e-02 | 0.67x |
+| FP8 KV (on top of NVFP4 weights) | 6.52e-03 | 0.10x |
+
+Top-1 agreement for the weight step is 93.05%; next-token NLL is 0.7032 with bf16 weights and 0.7438 with NVFP4
+weights. The 0.7438 matches the KV run's bf16-KV reference (0.7436), so the two runs line up.
