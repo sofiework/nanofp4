@@ -16,7 +16,7 @@ Run (from the repo root, one GPU >= 48 GB, sm_89+ for the e4m3 fp4 scale):
   NVFP4_SPLIT_K=1 python benchmarks/kv_kl/bench_kv_kl.py --model <Qwen3-32B_nvfp4> \
       --refs benchmarks/kv_kl/refs --out benchmarks/results/kv_kl --batch 4 [--shard 0/2]
 """
-import os, sys, json, glob, time, argparse
+import os, sys, json, glob, time, socket, argparse
 import numpy as np
 import torch
 import torch.distributed as dist
@@ -138,7 +138,11 @@ def main():
         refs = refs[:args.limit]
     print(f"{len(refs)} refs x {args.seq_len} tokens, configs={configs}, batch={args.batch}")
 
-    dist.init_process_group("nccl", "tcp://localhost:2334", world_size=1, rank=0)
+    # free port: several shards can share a node (MIG slices), so a fixed port collides (EADDRINUSE)
+    with socket.socket() as sock:
+        sock.bind(("localhost", 0))
+        port = sock.getsockname()[1]
+    dist.init_process_group("nccl", f"tcp://localhost:{port}", world_size=1, rank=0)
     hf_config = AutoConfig.from_pretrained(args.model)
     torch.set_default_dtype(hf_config.dtype)
     torch.set_default_device("cuda")
