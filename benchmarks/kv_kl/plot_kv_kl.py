@@ -69,22 +69,22 @@ def main():
     for c, color in zip(quant, ["#2a78d6", "#d95f02"]):
         per_seq = d[f"kl_{c}"][:, :nb * args.bucket].reshape(N, nb, args.bucket).mean(axis=2)   # [N, nb]
         mean, std = per_seq.mean(axis=0), per_seq.std(axis=0)
-        # log axis: a whisker can't go below 0, so the lower one is clipped at 1% of the mean when std >= mean
-        lower = np.minimum(std, 0.99 * mean)
+        # log axis: no lower whisker where mean - std <= 0 (one outlier token can push std above the mean)
+        lower = np.where(std < mean, std, 0.0)
         ax.errorbar(x, mean, yerr=[lower, std], marker="o", ms=4, capsize=3, color=color, label=f"bf16 vs {LABEL[c]}")
     ax.set_yscale("log")
     ax.set_xticks(np.arange(0, nb + 1, 2))
     ax.set_xlabel("position (K tokens, 1K buckets)")
     ax.set_ylabel("mean KL(P_bf16 || Q) [nats]")
-    ax.set_title(f"KV quantization KL by position (Qwen3-32B NVFP4, {N} seqs, error bar = std across seqs)")
+    ax.set_title(f"KL vs bf16 KV by position (Qwen3-32B NVFP4 weights, {N} seqs)")
     ax.grid(True, which="both", alpha=0.3)
     ax.legend()
     fig.tight_layout()
     fig.savefig(os.path.join(args.out, "kl_by_position.png"), dpi=150)
 
     lines += ["", "![KL by position](kl_by_position.png)", "",
-              "Error bars: std across sequences of the per-sequence 1K-bucket mean; the lower whisker is clipped at "
-              "1% of the mean where std >= mean (log axis)."]
+              "Error bars: ±1 std across sequences of the per-sequence 1K-bucket mean; no lower whisker where "
+              "std >= mean (log axis)."]
     open(os.path.join(args.out, "summary.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
