@@ -10,42 +10,49 @@ top-1 agreement, and NLL of the next reference token.
 
 ## Results
 
-| metric | bf16 vs FP8 | bf16 vs NVFP4 |
-|---|---|---|
-| mean KL | 6.517e-03 | 4.519e-02 |
-| median KL | 2.792e-04 | 3.104e-03 |
-| p99 KL | 7.501e-02 | 5.912e-01 |
-| max KL | 2.645e+01 | 2.449e+01 |
-| top-1 agreement | 97.99% | 94.04% |
+Each column is one quantization step measured against its own full-precision reference:
+- **NVFP4 weights**: KL(bf16 weights || NVFP4 weights), both with bf16 KV (the baseline, see below).
+- **FP8 KV / NVFP4 KV**: KL(bf16 KV || quantized KV), both with NVFP4 weights.
+
+| metric | NVFP4 weights (bf16 KV) | FP8 KV | NVFP4 KV |
+|---|---|---|---|
+| mean KL | 6.781e-02 | 6.517e-03 | 4.519e-02 |
+| mean KL vs weights | 1.00x | 0.10x | 0.67x |
+| median KL | 3.355e-03 | 2.792e-04 | 3.104e-03 |
+| p99 KL | 1.064e+00 | 7.501e-02 | 5.912e-01 |
+| max KL | 1.324e+01 | 2.645e+01 | 2.449e+01 |
+| top-1 agreement | 93.05% | 97.99% | 94.04% |
 
 Mean KL per domain:
 
-| domain | n | FP8 | NVFP4 |
-|---|---|---|---|
-| code | 4 | 5.716e-03 | 3.075e-02 |
-| doc | 3 | 1.089e-02 | 8.578e-02 |
-| reasoning | 3 | 3.215e-03 | 2.384e-02 |
+| domain | n | NVFP4 weights | FP8 KV | NVFP4 KV |
+|---|---|---|---|---|
+| code | 4 | 4.225e-02 | 5.716e-03 | 3.075e-02 |
+| doc | 3 | 1.420e-01 | 1.089e-02 | 8.578e-02 |
+| reasoning | 3 | 2.769e-02 | 3.215e-03 | 2.384e-02 |
 
 Mean NLL of the next reference token (nats; last position excluded):
 
-| bf16 | FP8 | NVFP4 |
-|---|---|---|
-| 0.7436 | 0.7483 | 0.7779 |
+| bf16 weights, bf16 KV | NVFP4 weights, bf16 KV | NVFP4 weights, FP8 KV | NVFP4 weights, NVFP4 KV |
+|---|---|---|---|
+| 0.7032 | 0.7436 | 0.7483 | 0.7779 |
+
+(The weight run measured 0.7438 for NVFP4 weights + bf16 KV, matching the KV run's 0.7436.)
 
 Per sequence (mean KL):
 
-| sequence | domain | FP8 | NVFP4 |
-|---|---|---|---|
-| code_numpy_lib | code | 6.353e-03 | 4.588e-02 |
-| code_transformers_gen | code | 3.827e-03 | 2.442e-02 |
-| doc_moby_dick | doc | 1.065e-02 | 7.876e-02 |
-| doc_pride_and_prejudice | doc | 1.029e-02 | 8.180e-02 |
-| reason_logic | reasoning | 4.282e-03 | 2.793e-02 |
-| code_torch_nn | code | 5.896e-03 | 3.250e-02 |
-| doc_origin_of_species | doc | 1.172e-02 | 9.676e-02 |
-| reason_math | reasoning | 2.415e-03 | 1.927e-02 |
-| code_triton_lang | code | 6.789e-03 | 2.021e-02 |
-| reason_code | reasoning | 2.947e-03 | 2.431e-02 |
+| sequence | domain | NVFP4 weights | FP8 KV | NVFP4 KV |
+|---|---|---|---|---|
+| code_numpy_lib | code | 6.576e-02 | 6.353e-03 | 4.588e-02 |
+| code_transformers_gen | code | 3.000e-02 | 3.827e-03 | 2.442e-02 |
+| doc_moby_dick | doc | 1.089e-01 | 1.065e-02 | 7.876e-02 |
+| doc_pride_and_prejudice | doc | 1.198e-01 | 1.029e-02 | 8.180e-02 |
+| reason_logic | reasoning | 2.759e-02 | 4.282e-03 | 2.793e-02 |
+| code_torch_nn | code | 4.880e-02 | 5.896e-03 | 3.250e-02 |
+| doc_origin_of_species | doc | 1.973e-01 | 1.172e-02 | 9.676e-02 |
+| reason_math | reasoning | 2.661e-02 | 2.415e-03 | 1.927e-02 |
+| code_triton_lang | code | 2.444e-02 | 6.789e-03 | 2.021e-02 |
+| reason_code | reasoning | 2.889e-02 | 2.947e-03 | 2.431e-02 |
 
 ![KL by position](kl_by_position.png)
 
@@ -98,14 +105,6 @@ Error bars: ±1 std across sequences of the per-sequence 1K-bucket mean; no lowe
 
 ## Baseline: weight quantization (added 2026-12-03)
 
-KL(P_bf16 weights || Q_NVFP4 weights), both with bf16 KV, same 10 refs and the same teacher-forced decode
-(`benchmarks/kv_kl/bench_w_kl.py --mode joint`, H200, `NVFP4_SPLIT_K=1`). Raw data: `benchmarks/results/kv_kl_weights/`.
-
-| source of error (vs its own full-precision reference) | mean KL | vs weight KL |
-|---|---|---|
-| NVFP4 weights (bf16 -> NVFP4, bf16 KV) | 6.78e-02 | 1.00x |
-| NVFP4 KV (on top of NVFP4 weights) | 4.52e-02 | 0.67x |
-| FP8 KV (on top of NVFP4 weights) | 6.52e-03 | 0.10x |
-
-Top-1 agreement for the weight step is 93.05%; next-token NLL is 0.7032 with bf16 weights and 0.7438 with NVFP4
-weights. The 0.7438 matches the KV run's bf16-KV reference (0.7436), so the two runs line up.
+The "NVFP4 weights" column: KL(P_bf16 weights || Q_NVFP4 weights), both with bf16 KV, same 10 refs and the same
+teacher-forced decode (`benchmarks/kv_kl/bench_w_kl.py --mode joint`, H200, `NVFP4_SPLIT_K=1`).
+Raw data: `benchmarks/results/kv_kl_weights/`. The plot above covers the KV columns only.
