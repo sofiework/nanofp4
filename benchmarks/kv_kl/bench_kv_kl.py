@@ -122,6 +122,7 @@ def main():
     ap.add_argument("--seq-len", type=int, default=16384)
     ap.add_argument("--batch", type=int, default=4, help="reference sequences per decode batch")
     ap.add_argument("--limit", type=int, default=0, help="only the first N refs (smoke test)")
+    ap.add_argument("--names", default="", help="comma list of ref names to run (applied before --shard)")
     ap.add_argument("--shard", default="0/1", help="k/n: run refs k, k+n, k+2n, ... so n jobs split the refs "
                                                    "independently; each writes per_token_shard{k}of{n}.npz")
     ap.add_argument("--log-every", type=int, default=512)
@@ -132,6 +133,10 @@ def main():
         print("WARNING: NVFP4_SPLIT_K != 1 -> the split-K decode GEMM is non-deterministic and adds noise to KL")
 
     refs = load_refs(args.refs, args.seq_len)
+    if args.names:
+        keep = args.names.split(",")
+        refs = [r for r in refs if r["name"] in keep]
+        assert len(refs) == len(keep), f"unknown ref name in {keep}"
     shard, num_shards = map(int, args.shard.split("/"))
     refs = refs[shard::num_shards]
     if args.limit:
