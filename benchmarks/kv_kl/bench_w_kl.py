@@ -1,8 +1,12 @@
 """Weight-quantization KL baseline for the KV KL benchmark: KL(P_bf16-weights || Q_NVFP4-weights), both with bf16 KV.
 
-Same refs, same teacher-forced pure decode as bench_kv_kl.py; only the weights differ. Both models are resident
-in one process (bf16 ~65 GB + NVFP4 ~19.5 GB -> needs an H200), each with its own bf16 KV pool, and every step
-feeds the same reference token to both.
+Same refs, same teacher-forced pure decode as bench_kv_kl.py; only the weights differ. Three modes:
+  joint   : both models resident in one process (bf16 ~65 GB + NVFP4 ~19.5 GB -> needs an H200), each with its
+            own bf16 KV pool; every step feeds the same reference token to both.
+  dump    : bf16 model only (~74 GB at batch 2 -> H100 / H200); writes its fp32 log-probs per ref to
+            <dump-dir>/<name>.f32 ([seq_len, vocab] memmap, ~10 GB per ref).
+  compare : NVFP4 model only (~28 GB at batch 1 -> any sm_89+ card incl. MIG slices); reads the dumped P and
+            computes the same metrics. dump + compare == joint (same kernels, same inputs).
 
 Run (from the repo root):
   NVFP4_SPLIT_K=1 python benchmarks/kv_kl/bench_w_kl.py --ref-model <Qwen3-32B bf16> --model <Qwen3-32B_nvfp4> \
@@ -42,8 +46,10 @@ def build(path, nvfp4):
 
 
 @torch.inference_mode()
-def run_batch(models, tokens, seq_len, log_every):
-    """models: {"ref": model, "q": model}, each with its bf16 pool mounted. Returns {metric: [B, seq_len]}."""
+def run_batch(models, tokens, seq_len, log_every, dumps=None):
+    """models: {"ref": model, "q": model} (joint), {"ref": model} (dump) or {"q": model} (compare), each with its
+    bf16 pool mounted. dumps: per-ref [seq_len, vocab] fp32 memmaps, written (dump) or read (compare).
+    Returns {metric: [B, seq_len]} (empty for dump)."""
     B = tokens.size(0)
     nblk = seq_len // BLOCK
     block_tables = torch.arange(B * nblk, dtype=torch.int32).view(B, nblk)
@@ -59,6 +65,15 @@ def run_batch(models, tokens, seq_len, log_every):
             set_context(False, slot_mapping=slot_mapping, context_lens=context_lens, block_tables=block_tables)
             logp[name] = torch.log_softmax(model.compute_logits(model(tokens[:, t], positions)).float(), dim=-1)
             reset_context()
+        if "q" not in logp:     # dump: P only
+            p = logp["ref"].cpu().numpy()
+            for b, mm in enumerate(dumps):
+                mm[t] = p[b]
+            if (t + 1) % log_every == 0 or t + 1 == seq_len:
+                print(f"  t={t + 1}/{seq_len} {(time.time() - t0) / (t + 1) * 1e3:.0f} ms/step (dump)", flush=True)
+            continue
+        if "ref" not in logp:   # compare: P from the dump
+            logp["ref"] = torch.from_numpy(np.stack([mm[t] for mm in dumps])).cuda()
         p, q = logp["ref"], logp["q"]
         out["kl_w"][:, t] = (p.exp() * (p - q)).sum(dim=-1)
         out["top1_w"][:, t] = (p.argmax(dim=-1) == q.argmax(dim=-1)).float()
@@ -69,13 +84,15 @@ def run_batch(models, tokens, seq_len, log_every):
         if (t + 1) % log_every == 0 or t + 1 == seq_len:
             print(f"  t={t + 1}/{seq_len} {(time.time() - t0) / (t + 1) * 1e3:.0f} ms/step | "
                   f"weights: kl={out['kl_w'][:, :t + 1].mean():.3e} top1={out['top1_w'][:, :t + 1].mean():.4f}", flush=True)
-    return {k: v.cpu() for k, v in out.items()}
+    return {} if "q" not in models else {k: v.cpu() for k, v in out.items()}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ref-model", required=True, help="bf16 checkpoint (reference P)")
-    ap.add_argument("--model", required=True, help="NVFP4 checkpoint (Q)")
+    ap.add_argument("--mode", choices=["joint", "dump", "compare"], default="joint")
+    ap.add_argument("--ref-model", help="bf16 checkpoint (reference P); joint / dump")
+    ap.add_argument("--model", help="NVFP4 checkpoint (Q); joint / compare")
+    ap.add_argument("--dump-dir", default="", help="where dump writes / compare reads the bf16 log-probs")
     ap.add_argument("--refs", default="benchmarks/kv_kl/refs")
     ap.add_argument("--out", default="benchmarks/results/kv_kl_weights")
     ap.add_argument("--seq-len", type=int, default=16384)
@@ -102,8 +119,11 @@ def main():
     torch.set_default_dtype(torch.bfloat16)
     torch.set_default_device("cuda")
     models = {}
-    models["ref"], hf_config = build(args.ref_model, nvfp4=False)
-    models["q"], _ = build(args.model, nvfp4=True)
+    if args.mode != "compare":
+        models["ref"], hf_config = build(args.ref_model, nvfp4=False)
+    if args.mode != "dump":
+        models["q"], hf_config = build(args.model, nvfp4=True)
+    assert args.mode == "joint" or args.dump_dir, "--dump-dir is required for dump / compare"
 
     L = hf_config.num_hidden_layers
     kvh = hf_config.num_key_value_heads
@@ -124,15 +144,27 @@ def main():
         chunk = refs[i:i + B]
         print(f"batch {i // B}: {[r['name'] for r in chunk]}", flush=True)
         tokens = torch.tensor([r["token_ids"] for r in chunk], dtype=torch.int64)
-        res = run_batch(models, tokens, args.seq_len, args.log_every)
+        dumps = None
+        if args.mode != "joint":
+            os.makedirs(args.dump_dir, exist_ok=True)
+            V = hf_config.vocab_size
+            dumps = [np.memmap(os.path.join(args.dump_dir, f"{r['name']}.f32"), dtype=np.float32,
+                               mode="w+" if args.mode == "dump" else "r", shape=(args.seq_len, V)) for r in chunk]
+        res = run_batch(models, tokens, args.seq_len, args.log_every, dumps)
+        if args.mode == "dump":
+            for mm in dumps:
+                mm.flush()
+            print(f"dumped {[r['name'] for r in chunk]}", flush=True)
+            continue
         for k, v in res.items():
             results.setdefault(k, []).append(v.numpy())
         done = refs[:i + len(chunk)]
         np.savez(out_path, names=np.array([r["name"] for r in done]), domains=np.array([r["domain"] for r in done]),
                  **{k: np.concatenate(v) for k, v in results.items()})
-    kl = np.concatenate(results["kl_w"])
-    print(f"mean KL(bf16 weights || NVFP4 weights) = {kl.mean():.4e} over {kl.size} positions")
-    print("done ->", out_path)
+    if results:
+        kl = np.concatenate(results["kl_w"])
+        print(f"mean KL(bf16 weights || NVFP4 weights) = {kl.mean():.4e} over {kl.size} positions")
+    print("done ->", out_path if results else args.dump_dir)
     dist.destroy_process_group()
 
 
