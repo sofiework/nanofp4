@@ -77,10 +77,12 @@ def nvfp4_hidden(path, token_lists):
         group_size = int(qc["config_groups"]["group_0"]["weights"]["group_size"])
     except Exception:
         group_size = 16
-    # NVFP4 weights exactly as bench_fp4_4090.py (weight_quant="nvfp4", weight_scale_fp8=True)
-    set_weight_quant(True, group_size, True)
+    # NVFP4 weights as bench_fp4_4090.py (weight_quant="nvfp4", weight_scale_fp8=True). The e4m3 scale load needs
+    # sm_89+; below that keep the scale in fp16, which holds every e4m3 value exactly (same weights, bit for bit)
+    scale_fp8 = torch.cuda.get_device_capability() >= (8, 9)
+    set_weight_quant(True, group_size, scale_fp8)
     model = Qwen3ForCausalLM(hf_config)
-    model.nvfp4_group_size, model.nvfp4_scale_fp8 = group_size, True
+    model.nvfp4_group_size, model.nvfp4_scale_fp8 = group_size, scale_fp8
     set_weight_quant(False)
     load_model(model, path)
     hidden = []
